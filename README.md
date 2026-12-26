@@ -6,23 +6,16 @@ All orders are made up. The project never sends an email.
 
 **Contents:** [Quick start](#1-quick-start) · [How it works](#2-how-it-works) · [Agent](#3-the-agent) · [Tools](#4-the-tools) · [Skills](#5-skills) · [MCP](#6-mcp) · [Models](#7-choosing-a-model) · [Safety](#8-safety) · [Folders](#9-folder-structure) · [Course ideas](#10-course-ideas-in-this-project) · [Demo](#11-five-minute-demo) · [Tests](#12-tests) · [Problems](#13-common-problems) · [Next steps](#14-not-included-yet)
 
-## Branches
+## Course notes
 
-| Branch | What it is for |
+`main` has everything: the full project and the notes for both courses.
+
+| Course | Notes |
 |---|---|
-| [`main`](https://github.com/pratik29046/AI/tree/main) | The full project. Make code changes here. |
-| [`ai-fluency`](https://github.com/pratik29046/AI/tree/ai-fluency) | The project, plus notes for the AI Fluency course |
-| [`claude-platform-101`](https://github.com/pratik29046/AI/tree/claude-platform-101) | The project, plus notes for the Claude Platform 101 course |
+| AI Fluency | [course/ai-fluency.md](course/ai-fluency.md) |
+| Claude Platform 101 | [course/claude-platform-101.md](course/claude-platform-101.md) |
 
-The notes are in the `course/` folder of each course branch. When `main` changes, merge it into the course branches:
-
-```
-git switch ai-fluency
-git merge main
-git push
-```
-
-Then do the same for `claude-platform-101`.
+The `ai-fluency` and `claude-platform-101` branches are already merged into `main`. Make all new changes in `main`.
 
 ## 1. Quick start
 
@@ -244,6 +237,10 @@ AI/
 │   ├── data.py             Made-up orders
 │   ├── demo.py             The 8 demo cases and the output page
 │   └── practice.py         Scripted stand-in for Claude
+│
+├── course/
+│   ├── ai-fluency.md           Notes for course 1
+│   └── claude-platform-101.md  Notes for course 2
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
