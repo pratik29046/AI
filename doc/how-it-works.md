@@ -25,3 +25,17 @@ This is what happens for order 1002, which is late. Claude decides the next step
 ![app.py calls the tools directly, and Claude Code reaches them through MCP](images/04-mcp.png)
 
 Our app does not need MCP. It is there so other AI apps can use the same order tools.
+
+## 5. Demo output
+
+Saved output from the auto demo in practice mode, so the replies are scripted. To make it again, run `python run.py --demo`. It also saves a web page, `doc/demo-output.html`.
+
+### Customer questions
+
+![Five customer questions with every agent step and the draft reply](images/05-demo-customers.png)
+
+### When something goes wrong
+
+![Three errors: wrong order number, order system down, Claude not reachable](images/06-demo-errors.png)
+
+The outages in cases 7 and 8 are created on purpose.
