@@ -6,7 +6,7 @@ import time
 
 import anthropic
 
-from app import run_agent
+from order_helper.agent import run_agent
 
 MODELS = ["claude-haiku-5-5", "claude-sonnet-5-6", "claude-opus-5-6"]
 
