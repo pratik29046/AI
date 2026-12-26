@@ -5,7 +5,7 @@ from .skills import list_skills
 from .tools import TOOLS, run_tool
 
 MODEL = "claude-haiku-5-5"  # compare_models.py helps you choose this
-MAX_STEPS = 6               # stops the agent from running forever
+MAX_STEPS = 8               # stops the agent from running forever
 
 # DESCRIPTION: what to make, how to do it, and how to behave.
 INSTRUCTIONS = f"""You draft replies for a small online shop's support team.
@@ -15,6 +15,8 @@ Process: look up the order first. If it is late, check the late policy.
 Then load the skills that fit, and follow their steps.
 Only state facts that came from a tool. Never invent a date or an offer.
 If there is no order number, or the order is not found, ask for the number.
+If the order system is not available, say sorry and that our team will check.
+Never guess the status.
 Performance: be warm, clear and honest.
 
 Output only the reply itself.
@@ -23,8 +25,11 @@ Skills you can load:
 {list_skills()}"""
 
 
-def run_agent(client, question, model=MODEL, show=True):
-    """The agent loop: Claude asks for a tool, we run it, repeat until done."""
+def run_agent(client, question, model=MODEL, show=True, steps=None):
+    """The agent loop: Claude asks for a tool, we run it, repeat until done.
+
+    Pass a list as steps to keep a record of every tool call.
+    """
     messages = [{"role": "user", "content": question}]
     tokens = 0
     for _ in range(MAX_STEPS):
@@ -48,6 +53,8 @@ def run_agent(client, question, model=MODEL, show=True):
         for block in response.content:
             if block.type == "tool_use":
                 result = run_tool(block.name, block.input)
+                if steps is not None:
+                    steps.append((block.name, block.input, result))
                 if show:
                     print(f"  [Claude asks]   {block.name}({block.input})")
                     shown = "skill steps loaded" if "steps" in result else result

@@ -77,4 +77,6 @@ def run_tool(name: str, tool_input: dict) -> dict:
             return load_skill(tool_input["name"])
     except (KeyError, TypeError, AttributeError) as error:
         return {"error": f"Bad tool input: {error!r}"}
+    except OSError:  # for example, the database cannot be reached
+        return {"error": "The order system is not available"}
     return {"error": f"Unknown tool: {name}"}
