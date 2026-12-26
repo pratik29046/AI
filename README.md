@@ -216,6 +216,13 @@ AI/
 │       └── complaint-reply/
 │           └── SKILL.md
 │
+├── .github/                Settings for GitHub
+│   ├── workflows/
+│   │   └── tests.yml       Runs the tests on every change
+│   ├── ISSUE_TEMPLATE/
+│   │   └── bug_report.md   Form for reporting a bug
+│   └── pull_request_template.md    Checklist before merging
+│
 ├── .mcp.json               Connects Claude Code to our tools
 ├── .gitignore              Files Git must not save
 ├── CLAUDE.md               Project rules for Claude Code
@@ -251,7 +258,7 @@ AI/
     └── test_app.py         14 automatic tests
 ```
 
-**Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Everything for Claude Code is in `.claude/`, `CLAUDE.md` and `.mcp.json`. Run every command from the top folder.
+**Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Everything for Claude Code is in `.claude/`, `CLAUDE.md` and `.mcp.json`. Everything for GitHub is in `.github/`. Run every command from the top folder.
 
 Running `app.py` and approving a reply also creates `approved_replies.txt`. `.gitignore` keeps it out of Git.
 
@@ -298,6 +305,8 @@ python -m unittest
 ```
 
 The 14 tests check the tools, the skills, the agent loop, the error handling and all 8 demo cases. They use practice mode, so they are free, but they do not check the quality of real Claude replies.
+
+**On GitHub:** `.github/workflows/tests.yml` runs the tests and the demo on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
 ## 13. Common problems
 
