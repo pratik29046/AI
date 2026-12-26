@@ -1,0 +1,18 @@
+{
+  "greeting": "Hello!",
+  "ask_number": "Happy to help! Could you share your order number?",
+  "not_found": "Sorry, I can't find that order. Could you check the order number?",
+  "system_down": "Sorry, I can't check your order right now. Our team will look into it and reply to you.",
+  "on_time": "Your {item} (order {order_id}) is due on {due_date}. Its status is: {status}.",
+  "late": "Your {item} (order {order_id}) is {late}, and we are sorry.",
+  "offer": "We can offer {offer}.",
+  "delivered": "Your {item} (order {order_id}) shows as delivered. If you do not have it, please reply and we will help.",
+  "delivered_fact": "Your {item} (order {order_id}) shows as delivered.",
+  "delivered_missing": "Your {item} (order {order_id}) shows as delivered. We are sorry that something is wrong. Our team will check this and reply to you.",
+  "refund": "A team member needs to decide on a refund, so we are passing your request to them.",
+  "cancel_change": "A team member needs to make this change, so we are passing your request to them.",
+  "complaint": "A team member will also read your message and reply to you.",
+  "not_received": "Our team will check what happened to your order and reply to you.",
+  "person": "Thank you for your message. A team member will read it and reply to you.",
+  "closing": "Reply here if you need anything else."
+}
