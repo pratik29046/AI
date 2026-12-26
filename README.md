@@ -6,16 +6,14 @@ All orders are made up. The project never sends an email.
 
 **Contents:** [Quick start](#1-quick-start) · [How it works](#2-how-it-works) · [Agent](#3-the-agent) · [Tools](#4-the-tools) · [Skills](#5-skills) · [MCP](#6-mcp) · [Models](#7-choosing-a-model) · [Safety](#8-safety) · [Folders](#9-folder-structure) · [Course ideas](#10-course-ideas-in-this-project) · [Demo](#11-five-minute-demo) · [Tests](#12-tests) · [Problems](#13-common-problems) · [Next steps](#14-not-included-yet)
 
-## Course notes
+## Course modules
 
-`main` has everything: the full project and the notes for both courses.
+Every module of both courses has its own page in [course/](course/README.md).
 
-| Course | Notes |
-|---|---|
-| AI Fluency | [course/ai-fluency.md](course/ai-fluency.md) |
-| Claude Platform 101 | [course/claude-platform-101.md](course/claude-platform-101.md) |
+- **[AI Fluency](course/ai-fluency/README.md):** [Why AI Fluency?](course/ai-fluency/01-why-ai-fluency.md) · [The 4D Framework](course/ai-fluency/02-the-4d-framework.md) · [How AI works, and its limits](course/ai-fluency/03-how-ai-works.md) · [Delegation](course/ai-fluency/04-delegation.md) · [Description](course/ai-fluency/05-description.md) · [Prompting techniques](course/ai-fluency/06-prompting-techniques.md) · [Discernment](course/ai-fluency/07-discernment.md) · [The Description-Discernment loop](course/ai-fluency/08-description-discernment-loop.md) · [Diligence](course/ai-fluency/09-diligence.md)
+- **[Claude Platform 101](course/claude-platform-101/README.md):** [What is the Claude Platform?](course/claude-platform-101/01-claude-platform.md) · [Your first API call](course/claude-platform-101/02-first-api-call.md) · [Choosing the right model](course/claude-platform-101/03-choosing-a-model.md) · [The agent loop](course/claude-platform-101/04-agent-loop.md) · [Tool use](course/claude-platform-101/05-tool-use.md) · [Thinking](course/claude-platform-101/06-thinking.md) · [Built-in tools](course/claude-platform-101/07-built-in-tools.md) · [Skills](course/claude-platform-101/08-skills.md) · [MCP](course/claude-platform-101/09-mcp.md) · [Context management](course/claude-platform-101/10-context-management.md) · [Managed agents](course/claude-platform-101/11-managed-agents.md) · [Building your first managed agent](course/claude-platform-101/12-first-managed-agent.md) · [Building with Claude Code](course/claude-platform-101/13-claude-code.md)
 
-The `ai-fluency` and `claude-platform-101` branches are already merged into `main`. Make all new changes in `main`.
+Make all new changes in the `main` branch.
 
 ## 1. Quick start
 
@@ -238,9 +236,10 @@ AI/
 │   ├── demo.py             The 8 demo cases and the output page
 │   └── practice.py         Scripted stand-in for Claude
 │
-├── course/
-│   ├── ai-fluency.md           Notes for course 1
-│   └── claude-platform-101.md  Notes for course 2
+├── course/                 One page for each course module
+│   ├── README.md           List of both courses
+│   ├── ai-fluency/         9 modules: delegation, description and more
+│   └── claude-platform-101/    13 modules: agent loop, tools, MCP and more
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures

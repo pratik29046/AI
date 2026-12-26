@@ -14,6 +14,7 @@ A demo agent that drafts replies about made-up orders. A person approves every r
 - Tools: `order_helper/tools.py`. Add new ones to `TOOLS` and `run_tool`.
 - Reply procedures: `.claude/skills/<name>/SKILL.md`. The app loads these too.
 - Scripted replies for practice mode: `order_helper/practice.py`
+- Course notes: `course/<course>/<module>.md`. Update them when the code they describe changes.
 
 ## Rules
 
