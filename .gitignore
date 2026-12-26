@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env
+.env.*
+approved_replies.txt
+doc/demo-output-real.html
+.claude/settings.local.json
