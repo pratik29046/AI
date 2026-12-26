@@ -1,0 +1,27 @@
+# How the project works, in pictures
+
+[Back to the main guide](../README.md)
+
+## 1. The full flow
+
+![Flow from the customer's question to an approved reply](images/01-project-flow.png)
+
+A customer asks a question. Claude asks for tools until it has the facts, then writes a draft. A person approves or rejects it.
+
+## 2. The agent, step by step
+
+![Eleven steps between the customer, our code, Claude and a team member](images/02-agent-steps.png)
+
+This is what happens for order 1002, which is late. Claude decides the next step each time, so real runs may use a different order of steps.
+
+## 3. Tools and skills
+
+![Claude asks for three tools, and our code returns the results](images/03-tools-and-skills.png)
+
+`load_skill` is also a tool. It gives Claude the written steps for a good reply.
+
+## 4. MCP
+
+![app.py calls the tools directly, and Claude Code reaches them through MCP](images/04-mcp.png)
+
+Our app does not need MCP. It is there so other AI apps can use the same order tools.
