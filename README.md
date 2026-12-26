@@ -6,6 +6,24 @@ All orders are made up. The project never sends an email.
 
 **Contents:** [Quick start](#1-quick-start) · [How it works](#2-how-it-works) · [Agent](#3-the-agent) · [Tools](#4-the-tools) · [Skills](#5-skills) · [MCP](#6-mcp) · [Models](#7-choosing-a-model) · [Safety](#8-safety) · [Folders](#9-folder-structure) · [Course ideas](#10-course-ideas-in-this-project) · [Demo](#11-five-minute-demo) · [Tests](#12-tests) · [Problems](#13-common-problems) · [Next steps](#14-not-included-yet)
 
+## Branches
+
+| Branch | What it is for |
+|---|---|
+| [`main`](https://github.com/pratik29046/AI/tree/main) | The full project. Make code changes here. |
+| [`ai-fluency`](https://github.com/pratik29046/AI/tree/ai-fluency) | The project, plus notes for the AI Fluency course |
+| [`claude-platform-101`](https://github.com/pratik29046/AI/tree/claude-platform-101) | The project, plus notes for the Claude Platform 101 course |
+
+The notes are in the `course/` folder of each course branch. When `main` changes, merge it into the course branches:
+
+```
+git switch ai-fluency
+git merge main
+git push
+```
+
+Then do the same for `claude-platform-101`.
+
 ## 1. Quick start
 
 You need Python 3.10 or newer.
@@ -137,8 +155,8 @@ Here, our own code in `order_helper/skills.py` loads the skills. The Claude Plat
 ### Change or add a skill
 
 - **Change one:** edit its `SKILL.md`. You do not need to change any code.
-- **Add one:** create `skills/your-skill/SKILL.md` with a name and description at the top. The app finds it by itself. Then add its name to the test in `tests/test_app.py`.
-- **Use one in Claude Code:** copy its folder into `.claude/skills/`.
+- **Add one:** create `.claude/skills/your-skill/SKILL.md` with a name and description at the top. The app finds it by itself. Then add its name to the test in `tests/test_app.py`.
+- **Claude Code** finds the same skills by itself, because they are in `.claude/skills/`.
 
 ## 6. MCP
 
@@ -152,13 +170,9 @@ Here, our own code in `order_helper/skills.py` loads the skills. The Claude Plat
 
 ### Connect it to Claude Code
 
-In this folder, run:
+The connection is already set up in `.mcp.json`. Open `claude` in this folder and approve `order-helper` when it asks. On Mac or Linux, you may need to change `python` to `python3` in that file.
 
-```
-claude mcp add order-helper -- python mcp_server.py
-```
-
-Then open `claude` and ask: `Use order-helper to check order 1002`.
+Then ask: `Use order-helper to check order 1002`.
 
 You do not need to start the server yourself. Claude Code starts it.
 
@@ -201,6 +215,19 @@ This is a demo. Before real use it needs a real database, a login, and a check t
 
 ```
 AI/
+├── .claude/                Settings for Claude Code
+│   ├── settings.json       What Claude Code may run or read
+│   ├── agents/
+│   │   └── code-reviewer.md    A helper that reviews code
+│   └── skills/             Reply steps, also used by the app
+│       ├── order-reply/
+│       │   └── SKILL.md
+│       └── complaint-reply/
+│           └── SKILL.md
+│
+├── .mcp.json               Connects Claude Code to our tools
+├── .gitignore              Files Git must not save
+├── CLAUDE.md               Project rules for Claude Code
 ├── run.bat                 Start here on Windows: double-click it
 ├── run.py                  Menu with the auto demo
 ├── app.py                  The app: asks the question, shows the draft, y/n check
@@ -218,12 +245,6 @@ AI/
 │   ├── demo.py             The 8 demo cases and the output page
 │   └── practice.py         Scripted stand-in for Claude
 │
-├── skills/                 Written procedures for Claude
-│   ├── order-reply/
-│   │   └── SKILL.md
-│   └── complaint-reply/
-│       └── SKILL.md
-│
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
 │   ├── demo-output.html    Saved output of the demo
@@ -234,9 +255,9 @@ AI/
     └── test_app.py         14 automatic tests
 ```
 
-**Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Reply procedures are in `skills/`. Run every command from the top folder.
+**Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Everything for Claude Code is in `.claude/`, `CLAUDE.md` and `.mcp.json`. Run every command from the top folder.
 
-Running `app.py` and approving a reply also creates `approved_replies.txt`. Do not upload it to GitHub.
+Running `app.py` and approving a reply also creates `approved_replies.txt`. `.gitignore` keeps it out of Git.
 
 ## 10. Course ideas in this project
 
@@ -249,9 +270,10 @@ Running `app.py` and approving a reply also creates `approved_replies.txt`. Do n
 | Claude Platform 101 | API call | `client.messages.create` in `order_helper/agent.py` |
 | Claude Platform 101 | Agent loop | `run_agent` in `order_helper/agent.py` |
 | Claude Platform 101 | Tool use | `order_helper/tools.py` |
-| Claude Platform 101 | Skills | `skills/` and `order_helper/skills.py` |
+| Claude Platform 101 | Skills | `.claude/skills/` and `order_helper/skills.py` |
 | Claude Platform 101 | Model choice | `compare_models.py` |
-| Claude Platform 101 | MCP | `mcp_server.py` |
+| Claude Platform 101 | MCP | `mcp_server.py` and `.mcp.json` |
+| Claude Platform 101 | Claude Code | `CLAUDE.md` and `.claude/` |
 
 ## 11. Five-minute demo
 
