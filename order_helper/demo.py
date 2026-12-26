@@ -7,7 +7,8 @@ from html import escape
 from pathlib import Path
 from unittest.mock import patch
 
-from .agent import MODEL, run_agent
+from .agent import MODEL, draft_reply
+from .data import ORDERS
 
 DOC = Path(__file__).resolve().parent.parent / "doc"
 
@@ -36,28 +37,24 @@ CASES = [
     ("No order number", "Where is my order?", "number", None),
     ("Wrong order number", "Where is order 9999?", "number", None),
     ("Order system is down", "Where is order 1001?", "team", "orders"),
-    ("Claude is not reachable", "Where is order 1001?", None, "claude"),
+    ("The online AI is not reachable", "Where is order 1001?", "1001", "claude"),
 ]
 
 
 def run_case(client, title, question, expected, broken):
-    steps, draft, failure = [], "", ""
+    steps, draft, problem = [], "", ""
+    used = BrokenClaude() if broken == "claude" else client
+    orders = BrokenOrders() if broken == "orders" else ORDERS
     try:
-        if broken == "orders":
-            with patch("order_helper.tools.ORDERS", BrokenOrders()):
-                draft, _ = run_agent(client, question, show=False, steps=steps)
-        else:
-            used = BrokenClaude() if broken == "claude" else client
-            draft, _ = run_agent(used, question, show=False, steps=steps)
+        with patch("order_helper.tools.ORDERS", orders):
+            draft, _, problem = draft_reply(used, question, show=False, steps=steps)
     except Exception as error:
-        failure = f"{type(error).__name__}: {error}"
-    if broken == "claude":
-        passed = bool(failure)
-    else:
-        passed = not failure and expected in draft.lower()
-    has_error = bool(failure) or any("error" in result for _, _, result in steps)
+        problem = f"{type(error).__name__}: {error}"
+    # A backup draft is right only in the case where we broke Claude on purpose.
+    passed = expected in draft.lower() and bool(problem) == (broken == "claude")
+    has_error = bool(problem) or any("error" in result for _, _, result in steps)
     return {"title": title, "question": question, "steps": steps, "draft": draft,
-            "failure": failure, "passed": passed, "has_error": has_error}
+            "problem": problem, "passed": passed, "has_error": has_error}
 
 
 def describe(result):
@@ -75,8 +72,8 @@ def describe(result):
 def outcome(case):
     if not case["passed"]:
         return "Needs a look: not the expected result"
-    if case["failure"]:
-        return "Error handled: no draft, so a person answers"
+    if case["problem"]:
+        return "Error handled: our offline agent took over, waiting for a person"
     if case["has_error"]:
         return "Error handled: safe draft, waiting for a person"
     return "Draft ready, waiting for a person"
@@ -85,13 +82,12 @@ def outcome(case):
 def print_case(number, case):
     print(f"\n===== {number}. {case['title']} =====")
     print(f"Customer:      {case['question']}")
+    if case["problem"]:
+        print(f"ERROR:         {case['problem']}")
     for name, tool_input, result in case["steps"]:
         print(f"Agent asks:    {name}({', '.join(map(str, tool_input.values()))})")
         print(f"Our code:      {describe(result)}")
-    if case["failure"]:
-        print(f"ERROR:         {case['failure']}")
-    else:
-        print(f"Draft reply:   {case['draft']}")
+    print(f"Draft reply:   {case['draft'] or 'none'}")
     print(f"Result:        {outcome(case)}")
 
 
@@ -114,15 +110,14 @@ def row(kind, who, text):
 
 def card(number, case):
     rows = [row("customer", "Customer", escape(case["question"]))]
+    if case["problem"]:
+        rows.append(row("error", "Error", escape(case["problem"])))
     for name, tool_input, result in case["steps"]:
         call = f"{name}({', '.join(map(str, tool_input.values()))})"
         rows.append(row("agent", "Agent", f"Asks for <code>{escape(call)}</code>"))
         rows.append(row("error" if "error" in result else "code", "Our code",
                         escape(describe(result))))
-    if case["failure"]:
-        rows.append(row("error", "Error", escape(case["failure"])))
-    else:
-        rows.append(row("reply", "Draft", escape(case["draft"])))
+    rows.append(row("reply", "Draft", escape(case["draft"] or "none")))
     bad = "" if case["passed"] else " bad"
     return (f'<section class="case"><h3>{number}. {escape(case["title"])}</h3>'
             f'{"".join(rows)}<p class="end{bad}">{outcome(case)}</p></section>')
@@ -131,8 +126,9 @@ def card(number, case):
 def save_page(cases, real):
     passed = sum(case["passed"] for case in cases)
     mode = (f"<b>Real Claude:</b> replies were written by {MODEL}." if real else
-            "<b>Practice mode:</b> replies are scripted, not written by Claude. "
-            "The agent loop, tools and error handling are real.")
+            "<b>Offline:</b> this ran on one computer with our own agent. "
+            "No internet and no Claude. Our model sorts the question, and "
+            "the reply uses ready sentences filled with facts from the tools.")
     cards = [card(n, case) for n, case in enumerate(cases, 1)]
     page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -151,7 +147,7 @@ def save_page(cases, real):
 
 def run_demo(client, real=False):
     print(f"\nREAL CLAUDE: {MODEL}" if real else
-          "\nPRACTICE MODE: replies are scripted, not written by Claude.")
+          "\nOFFLINE: our own agent. No internet, no Claude.")
     cases = []
     for number, case in enumerate(CASES, 1):
         cases.append(run_case(client, *case))

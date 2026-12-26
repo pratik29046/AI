@@ -1,6 +1,10 @@
-"""The agent: Claude's instructions and the agent loop."""
+"""The agent loop. It works with our offline agent or with Claude.
+
+INSTRUCTIONS and MODEL are used only by Claude.
+"""
 import json
 
+from .offline.client import OfflineClient
 from .skills import list_skills
 from .tools import TOOLS, run_tool
 
@@ -26,7 +30,7 @@ Skills you can load:
 
 
 def run_agent(client, question, model=MODEL, show=True, steps=None):
-    """The agent loop: Claude asks for a tool, we run it, repeat until done.
+    """The agent loop: the AI asks for a tool, we run it, repeat until done.
 
     Pass a list as steps to keep a record of every tool call.
     """
@@ -46,7 +50,7 @@ def run_agent(client, question, model=MODEL, show=True, steps=None):
             text = "".join(b.text for b in response.content if b.type == "text")
             return text.strip(), tokens
         if response.stop_reason != "tool_use":
-            raise RuntimeError(f"Claude stopped early: {response.stop_reason}")
+            raise RuntimeError(f"The AI stopped early: {response.stop_reason}")
 
         messages.append({"role": "assistant", "content": response.content})
         results = []
@@ -56,7 +60,7 @@ def run_agent(client, question, model=MODEL, show=True, steps=None):
                 if steps is not None:
                     steps.append((block.name, block.input, result))
                 if show:
-                    print(f"  [Claude asks]   {block.name}({block.input})")
+                    print(f"  [agent asks]    {block.name}({block.input})")
                     shown = "skill steps loaded" if "steps" in result else result
                     print(f"  [our code runs] {shown}")
                 results.append({
@@ -66,3 +70,19 @@ def run_agent(client, question, model=MODEL, show=True, steps=None):
                 })
         messages.append({"role": "user", "content": results})
     raise RuntimeError("The agent used too many steps, so we stopped it")
+
+
+def draft_reply(client, question, show=True, steps=None):
+    """Draft a reply. If the AI fails, our offline agent takes over.
+
+    Returns the draft, the tokens used, and the error (empty if there was none).
+    """
+    try:
+        return *run_agent(client, question, show=show, steps=steps), ""
+    except Exception as error:  # for example, no internet or a wrong API key
+        if isinstance(client, OfflineClient):
+            raise
+        if steps is not None:
+            steps.clear()
+        draft, tokens = run_agent(OfflineClient(), question, show=show, steps=steps)
+        return draft, tokens, f"{type(error).__name__}: {error}"

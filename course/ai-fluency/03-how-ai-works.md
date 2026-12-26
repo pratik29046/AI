@@ -26,7 +26,7 @@ Ask an AI about an order without a tool, and it can only guess.
 
 ## Try it
 
-1. Run `python app.py --practice` and ask `Where is order 9999?`.
+1. Run `python app.py` and ask `Where is order 9999?`.
 2. Notice that it does not invent a status.
 
 ## Course lesson

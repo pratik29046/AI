@@ -5,3 +5,4 @@ __pycache__/
 approved_replies.txt
 doc/demo-output-real.html
 .claude/settings.local.json
+my_examples.csv

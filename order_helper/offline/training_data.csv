@@ -1,0 +1,267 @@
+kind,question
+order,Where is my order?
+order,Where is order 1001?
+order,Can you track my package?
+order,What is the status of my order?
+order,When will my parcel arrive?
+order,Has my order shipped yet?
+order,I want to know when my delivery is coming
+order,Please tell me the delivery date for order 1003
+order,Any update on my order?
+order,Is my order on the way?
+order,How long until my package gets here?
+order,Can I get tracking details?
+order,Order status please
+order,Did you send my order?
+order,Which day will it be delivered?
+order,Could you check order 1002 for me
+order,I ordered a keyboard and want to know where it is
+order,Hi has order 1003 arrived?
+order,What is happening with my order
+order,Expected delivery date for my order?
+order,Has it been dispatched?
+order,Let me know the current status of order 1001
+order,My order is late
+order,Order 1002 should be here by now
+order,Why is my delivery delayed?
+order,It was supposed to arrive last week
+order,My package is overdue
+order,I am still waiting for my order
+order,The delivery date has passed and nothing came
+order,Why is it taking so long?
+order,My parcel is five days late
+order,You said it would come on Monday and it did not
+order,Still no sign of my order after two weeks
+order,Order 1002 has been delayed again
+order,It is past the due date for my order
+order,What is the reason for the delay?
+order,My order was due yesterday
+order,Delivery is running late
+order,I expected this three days ago
+order,The order has not come on time
+order,How much longer do I have to wait?
+order,My mouse is late where is it
+order,Order was meant to be here on Friday
+order,Late delivery for order 1002
+not_received,It says delivered but I do not have it
+not_received,The tracking shows delivered but nothing is here
+not_received,I never received my package
+not_received,Order 1003 is marked delivered but it is missing
+not_received,My parcel is missing
+not_received,Someone may have taken my package
+not_received,I did not get my order but it says delivered
+not_received,The courier says it was delivered but I got nothing
+not_received,No package at my door but status is delivered
+not_received,Delivered to the wrong address
+not_received,My neighbour does not have it either and it says delivered
+not_received,The box was empty
+not_received,I think my order is lost
+not_received,Package never arrived but it is shown as complete
+not_received,It was left outside and now it is gone
+not_received,An item is missing from my order
+not_received,You delivered it to someone else
+not_received,Marked as delivered yesterday but I was home and nobody came
+not_received,I have not received the item that you say was delivered
+not_received,My order was stolen
+refund,I want a refund
+refund,Give me my money back
+refund,How do I get a refund for order 1002?
+refund,Please refund me
+refund,I would like to return this and get my money
+refund,Can I return my order?
+refund,When will I get my refund?
+refund,Refund my payment
+refund,I want to send it back
+refund,What is your return process?
+refund,The item is broken and I want my money back
+refund,Order 1002 is late I want a refund
+refund,I need to return the keyboard
+refund,Can you give me compensation?
+refund,I paid for this and want the amount returned
+refund,Return and refund please
+refund,I am asking for a full refund
+refund,Has my refund been processed?
+refund,I was charged twice please return the money
+refund,I do not want it any more please refund
+cancel_change,Cancel my order
+cancel_change,I want to cancel order 1001
+cancel_change,Can I change my delivery address?
+cancel_change,Please update the address on my order
+cancel_change,I ordered the wrong colour can I change it?
+cancel_change,Can you stop the order before it ships?
+cancel_change,I need to change the quantity
+cancel_change,I made a mistake in my order
+cancel_change,Please cancel it
+cancel_change,Can I swap this for another size?
+cancel_change,I want to add another item to my order
+cancel_change,Change my phone number for the delivery
+cancel_change,Can I move the delivery to another day?
+cancel_change,Remove one item from my order
+cancel_change,I no longer need this order please cancel
+cancel_change,Deliver it to my office instead
+cancel_change,How can I cancel?
+cancel_change,Reschedule my delivery
+cancel_change,I typed the wrong address
+cancel_change,Edit my order please
+complaint,This is terrible service
+complaint,I am very angry
+complaint,Your company is useless
+complaint,I want to speak to a manager
+complaint,This is unacceptable
+complaint,Worst experience ever
+complaint,I am really disappointed with you
+complaint,Nobody replies to my messages
+complaint,I want to make a complaint
+complaint,Your support is awful
+complaint,I will never buy from you again
+complaint,This is the third time I am writing to you
+complaint,The courier was very rude
+complaint,I am fed up with this shop
+complaint,Let me talk to your supervisor
+complaint,You people do not care about customers
+complaint,I am going to leave a bad review
+complaint,Such poor service I am so upset
+complaint,This is ridiculous
+complaint,I am not happy with how I was treated
+other,What time do you open?
+other,Do you sell monitors?
+other,Hello
+other,Thank you so much
+other,Where is your shop?
+other,Do you have a discount code?
+other,Can I get a job with you?
+other,What payment methods do you accept?
+other,Is the keyboard wireless?
+other,How do I reset my password?
+other,Do you ship to other countries?
+other,What is the price of the laptop stand?
+other,Can I get an invoice?
+other,Which mouse is best for gaming?
+other,Good morning
+other,Are you open on Sunday?
+other,What is the weather today?
+other,Do you offer gift cards?
+other,Is this item in stock?
+other,How do I create an account?
+other,Does the mouse work with a Mac?
+other,Tell me a joke
+order,where is my stuff
+order,Can you find my order for me
+order,Tell me where order 1002 is
+order,What day should I expect my laptop stand?
+order,When is my mouse coming?
+order,I am waiting for my keyboard when will it come
+order,Track order 1003
+order,Is my parcel with the courier now?
+order,My order has not arrived yet
+order,Why has my order not come?
+order,It is late again
+order,When do you think it will reach me?
+order,Is it still on the way or not?
+order,Give me an update on order 1001
+order,Can you see my order in the system?
+order,Check my delivery please
+order,The parcel did not come today
+order,Your delivery is slow where is my order
+order,What happened to my order
+order,How many days until delivery?
+order,Late order what now
+not_received,My package is lost
+not_received,Lost parcel
+not_received,Was my order given to someone else?
+not_received,The status is delivered but it is not here
+not_received,I have looked everywhere and cannot find the package you delivered
+not_received,Half of my order is missing
+not_received,Only one of two items came
+not_received,I got the wrong item
+not_received,You sent me something I did not order
+not_received,A different product was in the box
+not_received,The package was taken from my door
+not_received,Said delivered but nobody at home got it
+not_received,Missing item in my parcel
+not_received,Wrong product received
+not_received,The driver left it at the wrong house
+not_received,Can you check who signed for my package?
+not_received,Courier marked it as delivered but that is not true
+not_received,It never came even though the app says delivered
+refund,money back please
+refund,I want my payment back
+refund,How long does a refund take?
+refund,I would like a refund for my keyboard
+refund,What are the rules for returning an item?
+refund,Where do I send the return?
+refund,You took the money twice
+refund,Double payment please give one back
+refund,I was charged the wrong amount
+refund,Will you compensate me for the delay?
+refund,The product does not work I want to return it
+refund,My mouse stopped working can I return it
+refund,It arrived damaged please refund
+refund,Return label please
+refund,I changed my mind and want to return the item
+refund,Can I exchange it for money?
+refund,Do I get my money back if it is late?
+refund,The refund has not reached my bank
+cancel_change,Do not send my order
+cancel_change,Please stop my order
+cancel_change,I do not want this order any more cancel it
+cancel_change,Can you change the colour to black?
+cancel_change,I would like a different model instead
+cancel_change,Make it two instead of one
+cancel_change,Can you deliver on Saturday instead?
+cancel_change,Hold my delivery until next week
+cancel_change,I moved house please use my new address
+cancel_change,The address on order 1001 is wrong
+cancel_change,Correct my address
+cancel_change,Change the name on the order
+cancel_change,Is it too late to cancel?
+cancel_change,Can I still change my order?
+cancel_change,Switch my order to the bigger size
+cancel_change,Ordered by accident
+cancel_change,I ordered twice by mistake cancel one
+cancel_change,Send it to a different place
+cancel_change,Put my delivery on hold
+complaint,Very bad experience
+complaint,Your staff was rude to me
+complaint,I am so frustrated
+complaint,You never answer
+complaint,Why does nobody help me?
+complaint,I am losing patience
+complaint,What a joke of a company
+complaint,Terrible terrible terrible
+complaint,I want to talk to a real person now
+complaint,Put me through to your boss
+complaint,I have written many times and got no answer
+complaint,How can you treat customers like this?
+complaint,Disgusting service
+complaint,This shop is a scam
+complaint,I am unhappy with your service
+complaint,Bad service I will tell everyone
+complaint,You lied to me
+complaint,I am really annoyed
+complaint,File a complaint against the driver
+other,Hi
+other,Hey
+other,Hello there
+other,Thanks
+other,Good evening
+other,Ok great
+other,Which brands do you have?
+other,How much is the mouse?
+other,What does the laptop stand cost?
+other,Do you have this in black?
+other,Can I pay in cash?
+other,Do you take credit cards?
+other,Is there a sale this week?
+other,When do you close?
+other,What is your phone number?
+other,Do you have a store in my city?
+other,How do I change my password?
+other,I cannot log in to my account
+other,Does it come with a warranty?
+other,How big is the laptop stand?
+other,Can I buy in bulk?
+other,Who are you?
+other,Are you a robot?
+other,Do you have an app?
+other,What is the capital of France?

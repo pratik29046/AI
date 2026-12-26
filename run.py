@@ -10,11 +10,11 @@ os.chdir(Path(__file__).resolve().parent)
 
 
 def demo(open_page=True):
-    """Play all 8 cases without typing anything."""
+    """Play all 8 cases with our offline agent."""
     from order_helper.demo import run_demo
-    from order_helper.practice import PracticeClient
+    from order_helper.offline.client import OfflineClient
 
-    _, page = run_demo(PracticeClient())
+    _, page = run_demo(OfflineClient())
     if open_page:
         webbrowser.open(page.as_uri())
 
@@ -29,7 +29,7 @@ def ready_for_claude():
             return False
         importlib.invalidate_caches()
     if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Your API key is not set. See 'Real Claude' in README.md.")
+        print("Your API key is not set. See 'Use Claude (optional)' in README.md.")
         return False
     return True
 
@@ -44,11 +44,6 @@ def real_demo():
         webbrowser.open(page.as_uri())
 
 
-def real_app():
-    if ready_for_claude():
-        start("app.py")
-
-
 def start(*command):
     return subprocess.run([sys.executable, *command]).returncode
 
@@ -58,10 +53,10 @@ def main():
         demo(open_page=False)
         return
     menu = [
-        ("Auto demo: 8 cases with errors (free)", demo),
-        ("Practice: type your own question (free)", lambda: start("app.py", "--practice")),
-        ("Auto demo with real Claude (needs an API key)", real_demo),
-        ("Real Claude: type your own question (needs an API key)", real_app),
+        ("Auto demo: 8 cases with errors (offline)", demo),
+        ("Ask our agent your own question (offline)", lambda: start("app.py")),
+        ("Train our agent (offline)", lambda: start("train.py")),
+        ("Auto demo with Claude (optional, needs internet and an API key)", real_demo),
         ("Run the tests", lambda: start("-m", "unittest")),
     ]
     while True:

@@ -24,7 +24,7 @@ The draft says "5 days late". Look at the `get_order` result above it. Does it a
 
 ## Try it
 
-1. Run `python app.py --practice` and ask about order 1002.
+1. Run `python app.py` and ask about order 1002.
 2. Match every fact in the draft to a tool result.
 3. Reject the draft if one does not match.
 
