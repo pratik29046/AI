@@ -1,0 +1,35 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run the tests
+        run: python -m unittest
+      - name: Run the 8-case demo (practice mode, no API key)
+        run: python run.py --demo
+      - name: Check that the libraries install and load
+        run: |
+          pip install -r requirements.txt
+          python -c "import app, compare_models, mcp_server"
+      - name: Check that run.bat opens and closes
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: echo 6| run.bat
