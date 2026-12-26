@@ -6,13 +6,13 @@
 
 ![Flow from the customer's question to an approved reply](images/01-project-flow.png)
 
-A customer asks a question. Claude asks for tools until it has the facts, then writes a draft. A person approves or rejects it.
+A customer asks a question. The agent uses tools until it has the facts, then writes a draft. The agent can be [our own offline model](offline-agent.md) or Claude. A person approves or rejects it.
 
 ## 2. The agent, step by step
 
 ![Eleven steps between the customer, our code, Claude and a team member](images/02-agent-steps.png)
 
-This is what happens for order 1002, which is late. Claude decides the next step each time, so real runs may use a different order of steps.
+This is what happens with Claude for order 1002, which is late. Claude decides the next step each time, so real runs may use a different order of steps.
 
 ## 3. Tools and skills
 
@@ -28,7 +28,7 @@ Our app does not need MCP. It is there so other AI apps can use the same order t
 
 ## 5. Demo output
 
-Saved output from the auto demo in practice mode, so the replies are scripted. To make it again, run `python run.py --demo`. It also saves a web page, `doc/demo-output.html`.
+Saved output from our offline agent. To make it again, run `python run.py --demo`. It also saves a web page, `doc/demo-output.html`.
 
 ### Customer questions
 
@@ -36,6 +36,6 @@ Saved output from the auto demo in practice mode, so the replies are scripted. T
 
 ### When something goes wrong
 
-![Three errors: wrong order number, order system down, Claude not reachable](images/06-demo-errors.png)
+![Three errors: wrong order number, order system down, online AI not reachable](images/06-demo-errors.png)
 
 The outages in cases 7 and 8 are created on purpose.
