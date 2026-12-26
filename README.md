@@ -15,7 +15,9 @@ You need Python 3.10 or newer.
 - **Windows:** double-click `run.bat`
 - **Mac or Linux:** run `python3 run.py`
 
-A menu opens. Choose **1** and the whole demo plays without typing. It is free and uses scripted replies.
+A menu opens. Choose **1** and 8 customer cases play without typing, including 3 with errors. The output opens as a web page. It is free and uses scripted replies.
+
+Choose **3** to run the same 8 cases with real Claude. This needs an API key.
 
 To start the demo directly, without the menu: `python run.py --demo`
 
@@ -42,7 +44,7 @@ Never put the key in the code or on GitHub.
 
 ![Flow from the customer's question to an approved reply](doc/images/01-project-flow.png)
 
-See all four pictures in [doc/how-it-works.md](doc/how-it-works.md).
+See all the pictures in [doc/how-it-works.md](doc/how-it-works.md).
 
 ## 3. The agent
 
@@ -53,7 +55,7 @@ The agent is the function `run_agent` in `order_helper/agent.py`. It repeats thi
 1. Send Claude the instructions, the tool list and the conversation.
 2. If Claude asks for a tool (`stop_reason` is `tool_use`), run it and send the result back.
 3. If Claude has finished (`stop_reason` is `end_turn`), return the draft.
-4. Stop with an error after 6 steps (`MAX_STEPS`), so it cannot run forever.
+4. Stop with an error after 8 steps (`MAX_STEPS`), so it cannot run forever.
 
 ### Example: a late order
 
@@ -188,7 +190,9 @@ It shows correct answers, time and tokens for each model. It needs an API key an
 | A wrong reply reaches a customer | A person must approve, and no email is sent |
 | Private data goes to the AI | `get_order` leaves out the customer's email |
 | Claude asks for an unknown tool | `run_tool` returns an error |
-| The agent never stops | It stops after 6 steps |
+| The order system is down | The tool returns an error, and Claude is told not to guess |
+| Claude cannot be reached | The app shows the error and says a person should answer |
+| The agent never stops | It stops after 8 steps |
 | The API key leaks | The key is read from the computer, not from the code |
 
 This is a demo. Before real use it needs a real database, a login, and a check that the customer owns the order.
@@ -211,6 +215,7 @@ AI/
 │   ├── tools.py            The tools and the tool list
 │   ├── skills.py           Finds and loads the skills
 │   ├── data.py             Made-up orders
+│   ├── demo.py             The 8 demo cases and the output page
 │   └── practice.py         Scripted stand-in for Claude
 │
 ├── skills/                 Written procedures for Claude
@@ -221,11 +226,12 @@ AI/
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
-│   └── images/             Four flow pictures
+│   ├── demo-output.html    Saved output of the demo
+│   └── images/             Flow and output pictures
 │
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
-    └── test_app.py         11 automatic tests
+    └── test_app.py         14 automatic tests
 ```
 
 **Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Reply procedures are in `skills/`. Run every command from the top folder.
@@ -259,13 +265,21 @@ Short on time? Use the auto demo: `python run.py --demo`. To show it yourself:
 
 If you use practice mode, tell your team that the replies are scripted.
 
+### Demo output
+
+This is saved output from the auto demo in practice mode. The replies are scripted. The agent loop, tools and error handling are real.
+
+![Five customer questions with every agent step and the draft reply](doc/images/05-demo-customers.png)
+
+![Three errors: wrong order number, order system down, Claude not reachable](doc/images/06-demo-errors.png)
+
 ## 12. Tests
 
 ```
 python -m unittest
 ```
 
-The 11 tests check the tools, the skills and the agent loop. They use practice mode, so they are free, but they do not check the quality of real Claude replies.
+The 14 tests check the tools, the skills, the agent loop, the error handling and all 8 demo cases. They use practice mode, so they are free, but they do not check the quality of real Claude replies.
 
 ## 13. Common problems
 

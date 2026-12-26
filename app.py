@@ -22,7 +22,12 @@ def main():
         print("Please type a question.")
         return
     print()
-    draft, tokens = run_agent(client, question)
+    try:
+        draft, tokens = run_agent(client, question)
+    except Exception as error:  # for example, no internet or a wrong API key
+        print(f"No draft was made: {type(error).__name__}: {error}")
+        print("A person should answer this customer.")
+        return
     print(f"\n--- DRAFT ---\n{draft}\n-------------")
     print(f"Tokens used: {tokens}")
 

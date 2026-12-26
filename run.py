@@ -3,46 +3,50 @@ import importlib.util
 import os
 import subprocess
 import sys
-import time
+import webbrowser
 from pathlib import Path
 
 os.chdir(Path(__file__).resolve().parent)
 
-DEMO = [
-    ("A late order", "Where is order 1002?"),
-    ("No order number", "Where is my order?"),
-    ("An order that does not exist", "Where is order 9999?"),
-]
 
-
-def auto_demo():
-    """Play the whole demo without typing anything."""
-    from order_helper.agent import run_agent
+def demo(open_page=True):
+    """Play all 8 cases without typing anything."""
+    from order_helper.demo import run_demo
     from order_helper.practice import PracticeClient
 
-    print("\nPRACTICE MODE: replies are scripted, not written by Claude.")
-    for number, (title, question) in enumerate(DEMO, 1):
-        print(f"\n===== {number}. {title} =====")
-        print(f"Customer: {question}")
-        time.sleep(1)
-        draft, _ = run_agent(PracticeClient(), question)
-        print(f"Draft reply: {draft}")
-        time.sleep(1)
-    print("\nIn the real app, a person now approves or rejects each draft.")
+    _, page = run_demo(PracticeClient())
+    if open_page:
+        webbrowser.open(page.as_uri())
 
 
-def real_claude():
-    """Check the setup, then start the app with real Claude."""
+def ready_for_claude():
+    """Check that the library and the API key are there."""
     if importlib.util.find_spec("anthropic") is None:
         if input("The Claude library is missing. Install it now? (y/n): ").strip().lower() != "y":
-            return
+            return False
         if start("-m", "pip", "install", "-r", "requirements.txt") != 0:
             print("The install failed. Read the message above.")
-            return
+            return False
+        importlib.invalidate_caches()
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("Your API key is not set. See 'Real Claude' in README.md.")
-        return
-    start("app.py")
+        return False
+    return True
+
+
+def real_demo():
+    """Play all 8 cases with real Claude. Uses a little credit."""
+    if ready_for_claude():
+        import anthropic
+        from order_helper.demo import run_demo
+
+        _, page = run_demo(anthropic.Anthropic(), real=True)
+        webbrowser.open(page.as_uri())
+
+
+def real_app():
+    if ready_for_claude():
+        start("app.py")
 
 
 def start(*command):
@@ -51,28 +55,27 @@ def start(*command):
 
 def main():
     if "--demo" in sys.argv:
-        auto_demo()
+        demo(open_page=False)
         return
-    actions = {
-        "1": auto_demo,
-        "2": lambda: start("app.py", "--practice"),
-        "3": real_claude,
-        "4": lambda: start("-m", "unittest"),
-    }
+    menu = [
+        ("Auto demo: 8 cases with errors (free)", demo),
+        ("Practice: type your own question (free)", lambda: start("app.py", "--practice")),
+        ("Auto demo with real Claude (needs an API key)", real_demo),
+        ("Real Claude: type your own question (needs an API key)", real_app),
+        ("Run the tests", lambda: start("-m", "unittest")),
+    ]
     while True:
         print("\nORDER HELP ASSISTANT")
-        print("1. Auto demo (no typing, free)")
-        print("2. Practice: type your own question (free)")
-        print("3. Real Claude (needs an API key)")
-        print("4. Run the tests")
-        print("5. Exit")
-        choice = input("Choose 1 to 5: ").strip()
-        if choice == "5":
+        for number, (title, _) in enumerate(menu, 1):
+            print(f"{number}. {title}")
+        print("6. Exit")
+        choice = input("Choose 1 to 6: ").strip()
+        if choice == "6":
             return
-        if choice in actions:
-            actions[choice]()
+        if choice in ("1", "2", "3", "4", "5"):
+            menu[int(choice) - 1][1]()
         else:
-            print("Please type a number from 1 to 5.")
+            print("Please type a number from 1 to 6.")
 
 
 if __name__ == "__main__":
