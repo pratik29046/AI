@@ -1,7 +1,9 @@
 """Run: python -m unittest"""
 import unittest
+from unittest.mock import patch
 
 from order_helper.agent import run_agent
+from order_helper.demo import CASES, BrokenOrders, run_case
 from order_helper.practice import PracticeClient
 from order_helper.skills import SKILLS, load_skill
 from order_helper.tools import get_late_policy, get_order, run_tool
@@ -50,6 +52,23 @@ class LoopTests(unittest.TestCase):
 
     def test_missing_number(self):
         self.assertIn("order number", self.ask("Where is my order?"))
+
+    def test_upset_customer_loads_both_skills(self):
+        steps = []
+        run_agent(PracticeClient(), "Order 1002 is late, refund!", show=False, steps=steps)
+        skills = [i["name"] for name, i, _ in steps if name == "load_skill"]
+        self.assertEqual(skills, ["order-reply", "complaint-reply"])
+
+
+class ErrorTests(unittest.TestCase):
+    def test_order_system_down_gives_an_error_not_a_crash(self):
+        with patch("order_helper.tools.ORDERS", BrokenOrders()):
+            self.assertIn("not available", run_tool("get_order", {"order_id": "1001"})["error"])
+
+    def test_every_demo_case(self):
+        for case in CASES:
+            with self.subTest(case[0]):
+                self.assertTrue(run_case(PracticeClient(), *case)["passed"])
 
 
 if __name__ == "__main__":
