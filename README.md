@@ -1,6 +1,6 @@
 # Order Help Assistant
 
-A small AI agent built with Claude. A customer asks about an order, Claude looks it up and drafts a reply, and a person approves it.
+A small AI agent that runs **fully offline**. A customer asks about an order, the agent looks it up and drafts a reply, and a person approves it. Claude is optional.
 
 All orders are made up. The project never sends an email.
 
@@ -24,30 +24,36 @@ You need Python 3.10 or newer.
 - **Windows:** double-click `run.bat`
 - **Mac or Linux:** run `python3 run.py`
 
-A menu opens. Choose **1** and 8 customer cases play without typing, including 3 with errors. The output opens as a web page. It is free and uses scripted replies.
-
-Choose **3** to run the same 8 cases with real Claude. This needs an API key.
+A menu opens. Choose **1** and our offline agent answers 8 customer cases, including 3 with errors. The output opens as a web page.
 
 To start the demo directly, without the menu: `python run.py --demo`
 
-### Practice mode (no key, no cost)
+### Ask your own question (offline)
 
 ```
-python app.py --practice
+python app.py
 ```
 
-Type `Where is order 1002?`. Practice mode uses scripted replies from `order_helper/practice.py`. It is not real AI.
+Type `Where is order 1002?`. This needs no internet, no key and nothing to install.
 
-### Real Claude
+### Train our agent (offline)
+
+```
+python train.py
+```
+
+See [doc/offline-agent.md](doc/offline-agent.md).
+
+### Use Claude (optional)
 
 1. Get an API key and add credit at platform.claude.com.
 2. Install the libraries: `pip install -r requirements.txt`
 3. Set your key in the same terminal:
    - Mac or Linux: `export ANTHROPIC_API_KEY="your-key"`
    - Windows PowerShell: `$env:ANTHROPIC_API_KEY="your-key"`
-4. Run `python app.py`
+4. Run `python app.py --claude`, or start `python run.py` from that terminal and choose **4** for the 8 cases.
 
-Never put the key in the code or on GitHub.
+If Claude cannot be reached, our offline agent takes over. Never put the key in the code or on GitHub.
 
 ## 2. How it works
 
@@ -56,6 +62,21 @@ Never put the key in the code or on GitHub.
 See all the pictures in [doc/how-it-works.md](doc/how-it-works.md).
 
 ## 3. The agent
+
+The same agent loop can use two "brains":
+
+| Brain | Start it with | Needs internet? |
+|---|---|---|
+| **Our own trained model** (default) | `python app.py` | No |
+| **Claude** (optional) | `python app.py --claude` | Yes |
+
+[How our offline agent works, how good it is, and how to teach it](doc/offline-agent.md)
+
+![Our offline agent](doc/images/07-offline-agent.png)
+
+Sections 3 to 7 below explain the loop, tools and skills as Claude uses them. Our offline agent uses the same loop and the tools `get_order` and `get_late_policy`. It does not load skills. Its sentences are in `order_helper/offline/replies.json`.
+
+### The loop
 
 A chatbot only answers. An **agent** can take steps: it asks for a tool, reads the result, and decides what to do next.
 
@@ -196,7 +217,8 @@ It shows correct answers, time and tokens for each model. It needs an API key an
 | Private data goes to the AI | `get_order` leaves out the customer's email |
 | Claude asks for an unknown tool | `run_tool` returns an error |
 | The order system is down | The tool returns an error, and Claude is told not to guess |
-| Claude cannot be reached | The app shows the error and says a person should answer |
+| Claude cannot be reached | The app shows the error, and our offline agent takes over |
+| Our model is not sure | A person is asked to read the question |
 | The agent never stops | It stops after 8 steps |
 | The API key leaks | The key is read from the computer, not from the code |
 
@@ -228,6 +250,7 @@ AI/
 ├── CLAUDE.md               Project rules for Claude Code
 ├── run.bat                 Start here on Windows: double-click it
 ├── run.py                  Menu with the auto demo
+├── train.py                Trains our offline model
 ├── app.py                  The app: asks the question, shows the draft, y/n check
 ├── compare_models.py       Compares three Claude models
 ├── mcp_server.py           Shares the tools through MCP
@@ -241,7 +264,12 @@ AI/
 │   ├── skills.py           Finds and loads the skills
 │   ├── data.py             Made-up orders
 │   ├── demo.py             The 8 demo cases and the output page
-│   └── practice.py         Scripted stand-in for Claude
+│   └── offline/            Our own agent, no Claude needed
+│       ├── model.py            Our trained model
+│       ├── client.py           Rules and replies
+│       ├── replies.json        Ready sentences: edit these
+│       ├── training_data.csv   Example questions
+│       └── model.json          What the model learned
 │
 ├── course/                 One page for each course module
 │   ├── README.md           List of both courses
@@ -250,12 +278,14 @@ AI/
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
+│   ├── offline-agent.md    How our offline agent works
 │   ├── demo-output.html    Saved output of the demo
 │   └── images/             Flow and output pictures
 │
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
-    └── test_app.py         14 automatic tests
+    ├── test_app.py         20 automatic tests
+    └── check_questions.csv    Extra questions to test the model
 ```
 
 **Simple rule:** files you run are at the top. Code they use is in `order_helper/`. Everything for Claude Code is in `.claude/`, `CLAUDE.md` and `.mcp.json`. Everything for GitHub is in `.github/`. Run every command from the top folder.
@@ -282,21 +312,21 @@ Running `app.py` and approving a reply also creates `approved_replies.txt`. `.gi
 
 Short on time? Use the auto demo: `python run.py --demo`. To show it yourself:
 
-1. **Late order:** ask `Where is order 1002?`. Point out the three tool calls, including the skill, then approve.
+1. **Late order:** ask `Where is order 1002?`. Point out the two tool calls, then approve.
 2. **Missing number:** ask `Where is my order?`. It should ask for the number and not guess.
 3. **Unknown order:** ask `Where is order 9999?`. Type `n` to show that a person can reject.
 4. **Code:** show `INSTRUCTIONS` and `run_agent` in `order_helper/agent.py`.
 5. **Close:** "AI does the first draft. People make the final decision."
 
-If you use practice mode, tell your team that the replies are scripted.
+For an offline demo, turn off Wi-Fi first. It still works.
 
 ### Demo output
 
-This is saved output from the auto demo in practice mode. The replies are scripted. The agent loop, tools and error handling are real.
+This is saved output from our offline agent. No internet and no Claude.
 
 ![Five customer questions with every agent step and the draft reply](doc/images/05-demo-customers.png)
 
-![Three errors: wrong order number, order system down, Claude not reachable](doc/images/06-demo-errors.png)
+![Three errors: wrong order number, order system down, online AI not reachable](doc/images/06-demo-errors.png)
 
 ## 12. Tests
 
@@ -304,7 +334,7 @@ This is saved output from the auto demo in practice mode. The replies are script
 python -m unittest
 ```
 
-The 14 tests check the tools, the skills, the agent loop, the error handling and all 8 demo cases. They use practice mode, so they are free, but they do not check the quality of real Claude replies.
+The 20 tests check the tools, the skills, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
 **On GitHub:** `.github/workflows/tests.yml` runs the tests and the demo on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
