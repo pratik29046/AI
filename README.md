@@ -10,6 +10,15 @@ All orders are made up. The project never sends an email.
 
 You need Python 3.10 or newer.
 
+### Auto run (easiest)
+
+- **Windows:** double-click `run.bat`
+- **Mac or Linux:** run `python3 run.py`
+
+A menu opens. Choose **1** and the whole demo plays without typing. It is free and uses scripted replies.
+
+To start the demo directly, without the menu: `python run.py --demo`
+
 ### Practice mode (no key, no cost)
 
 ```
@@ -31,18 +40,9 @@ Never put the key in the code or on GitHub.
 
 ## 2. How it works
 
-```mermaid
-flowchart TD
-    A[Customer question] --> B[app.py sends it to Claude]
-    B --> C{Does Claude need a tool?}
-    C -- Yes --> D[Our code runs the tool]
-    D --> E[Result goes back to Claude]
-    E --> C
-    C -- No --> F[Claude writes a draft]
-    F --> G{Does a person approve it?}
-    G -- Yes --> H[Saved to approved_replies.txt]
-    G -- No --> I[Nothing is saved]
-```
+![Flow from the customer's question to an approved reply](doc/images/01-project-flow.png)
+
+See all four pictures in [doc/how-it-works.md](doc/how-it-works.md).
 
 ## 3. The agent
 
@@ -56,6 +56,8 @@ The agent is the function `run_agent` in `order_helper/agent.py`. It repeats thi
 4. Stop with an error after 6 steps (`MAX_STEPS`), so it cannot run forever.
 
 ### Example: a late order
+
+![The agent steps for a late order](doc/images/02-agent-steps.png)
 
 | Step | Who | What happens |
 |---|---|---|
@@ -78,6 +80,8 @@ The project has three tools, all listed in `order_helper/tools.py`. **Claude nev
 | `get_order` | `order_id` (text) | Item, status, due date, days late | The customer gives an order number |
 | `get_late_policy` | `days_late` (whole number) | What the shop may offer | The order is late |
 | `load_skill` | `name` (text) | The full steps of a skill | Before it writes the reply |
+
+![Claude asks for three tools and gets results back](doc/images/03-tools-and-skills.png)
 
 If the order does not exist or the input is wrong, the tool returns an `error` message instead.
 
@@ -140,12 +144,7 @@ Here, our own code in `order_helper/skills.py` loads the skills. The Claude Plat
 
 `mcp_server.py` shares `get_order` and `get_late_policy` through MCP. It does not share the skills.
 
-```mermaid
-flowchart LR
-    A[app.py] -->|calls directly| T[order_helper/tools.py]
-    B[Claude Code or another MCP app] -->|MCP| M[mcp_server.py]
-    M --> T
-```
+![Two ways to reach the tools](doc/images/04-mcp.png)
 
 `app.py` does **not** use MCP, because the tools are in the same project. MCP is for *other* apps that need them.
 
@@ -198,7 +197,9 @@ This is a demo. Before real use it needs a real database, a login, and a check t
 
 ```
 AI/
-├── app.py                  Start here: asks the question, shows the draft, y/n check
+├── run.bat                 Start here on Windows: double-click it
+├── run.py                  Menu with the auto demo
+├── app.py                  The app: asks the question, shows the draft, y/n check
 ├── compare_models.py       Compares three Claude models
 ├── mcp_server.py           Shares the tools through MCP
 ├── requirements.txt        Libraries to install
@@ -217,6 +218,10 @@ AI/
 │   │   └── SKILL.md
 │   └── complaint-reply/
 │       └── SKILL.md
+│
+├── doc/
+│   ├── how-it-works.md     The project in pictures
+│   └── images/             Four flow pictures
 │
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
@@ -243,6 +248,8 @@ Running `app.py` and approving a reply also creates `approved_replies.txt`. Do n
 | Claude Platform 101 | MCP | `mcp_server.py` |
 
 ## 11. Five-minute demo
+
+Short on time? Use the auto demo: `python run.py --demo`. To show it yourself:
 
 1. **Late order:** ask `Where is order 1002?`. Point out the three tool calls, including the skill, then approve.
 2. **Missing number:** ask `Where is my order?`. It should ask for the number and not guess.
