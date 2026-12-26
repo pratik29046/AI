@@ -1,0 +1,36 @@
+kind,question
+order,Hey can you see where my parcel is right now
+order,pls check status of 1001
+order,when do i get my laptop stand
+order,Is order 1003 out for delivery
+order,I would like to track order 1001
+order,1002 was due days ago and I am still waiting
+order,"Why has my wireless mouse not come yet, the date has passed"
+order,my order is delayed what happened
+order,This should have arrived on Tuesday
+order,package is so late
+not_received,App shows delivered however I have nothing
+not_received,I cannot find the package that was marked delivered
+not_received,parcel lost?
+not_received,it was delivered to a wrong house
+not_received,one thing was missing in the box
+refund,how can i get my money back for 1002
+refund,I would like to return the mouse
+refund,refund please it is broken
+refund,"you charged me two times, return my money"
+refund,Is there any compensation for this
+cancel_change,pls cancel 1001
+cancel_change,"I gave you the wrong address, can you fix it"
+cancel_change,Can I have it delivered on another day
+cancel_change,I want a different colour instead
+cancel_change,stop my order i do not need it now
+complaint,Your service is so bad
+complaint,get me your manager now
+complaint,I am extremely unhappy and angry
+complaint,"nobody answers me, this is ridiculous"
+complaint,I want to complain about your courier
+other,hi there
+other,do you sell headphones
+other,what are your opening hours
+other,can i pay with a card
+other,how much does the keyboard cost
