@@ -28,7 +28,7 @@ Stuck? Ask the AI: "How can I make this prompt better?"
 ## Try it
 
 1. Add one example reply to `INSTRUCTIONS`.
-2. With an API key, run option 3 in `run.py` before and after.
+2. With an API key, run option 4 in `run.py` before and after.
 3. Compare the replies.
 
 ## Course lesson

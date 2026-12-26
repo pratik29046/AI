@@ -27,7 +27,7 @@ This is also how to improve the assistant: read the replies, change `INSTRUCTION
 
 1. Choose a reply you want to improve.
 2. Change one line in `.claude/skills/order-reply/SKILL.md`.
-3. With an API key, run option 3 in `run.py` and compare.
+3. With an API key, run option 4 in `run.py` and compare.
 
 ## Course lesson
 
