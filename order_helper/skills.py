@@ -1,7 +1,7 @@
 """Skills: written procedures that Claude loads only when it needs them."""
 from pathlib import Path
 
-SKILLS_FOLDER = Path(__file__).resolve().parent.parent / "skills"
+SKILLS_FOLDER = Path(__file__).resolve().parent.parent / ".claude" / "skills"
 
 
 def _read(path: Path) -> tuple[dict, str]:
