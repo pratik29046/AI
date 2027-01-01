@@ -44,6 +44,19 @@ def real_demo():
         webbrowser.open(page.as_uri())
 
 
+def browser(*command):
+    """Run a Playwright script. Offer to install Playwright the first time."""
+    if importlib.util.find_spec("playwright") is None:
+        if input("Playwright is missing. Install it now? It needs internet once. (y/n): "
+                 ).strip().lower() != "y":
+            return
+        if start("-m", "pip", "install", "-r", "requirements-dev.txt") != 0 \
+                or start("-m", "playwright", "install", "chromium") != 0:
+            print("The install failed. Read the message above.")
+            return
+    start(*command)
+
+
 def start(*command):
     return subprocess.run([sys.executable, *command]).returncode
 
@@ -58,19 +71,24 @@ def main():
         ("Train our agent (offline)", lambda: start("train.py")),
         ("Auto demo with Claude (optional, needs internet and an API key)", real_demo),
         ("Run the tests", lambda: start("-m", "unittest")),
+        ("Open the web page (offline)", lambda: start("web.py")),
+        ("Watch the browser demo (Playwright)", lambda: browser("e2e/show_demo.py")),
+        ("Run the browser tests (Playwright)",
+         lambda: browser("-m", "unittest", "discover", "e2e")),
     ]
     while True:
         print("\nORDER HELP ASSISTANT")
         for number, (title, _) in enumerate(menu, 1):
             print(f"{number}. {title}")
-        print("6. Exit")
-        choice = input("Choose 1 to 6: ").strip()
-        if choice == "6":
+        exit_number = len(menu) + 1
+        print(f"{exit_number}. Exit")
+        choice = input(f"Choose 1 to {exit_number}: ").strip()
+        if choice == str(exit_number):
             return
-        if choice in ("1", "2", "3", "4", "5"):
+        if choice in [str(number) for number in range(1, exit_number)]:
             menu[int(choice) - 1][1]()
         else:
-            print("Please type a number from 1 to 6.")
+            print(f"Please type a number from 1 to {exit_number}.")
 
 
 if __name__ == "__main__":

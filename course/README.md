@@ -16,7 +16,7 @@ One page for each module, with simple words, key ideas, where it is in our proje
 |---|---|---|---|
 | AI Fluency | Delegation | The agent drafts, a person decides | `app.py` |
 | AI Fluency | Description | Clear instructions for Claude | `order_helper/agent.py` |
-| AI Fluency | Discernment | Approval step and 24 tests | `app.py`, `tests/` |
+| AI Fluency | Discernment | Approval step, 28 tests and 11 browser tests | `app.py`, `tests/` |
 | AI Fluency | Diligence | Hidden emails and a "Drafted with AI" note | `order_helper/tools.py`, `app.py` |
 | Claude Platform 101 | API and agent loop | The loop that asks, acts and repeats | `order_helper/agent.py` |
 | Claude Platform 101 | Tool use | 3 tools | `order_helper/tools.py` |
@@ -29,7 +29,7 @@ One page for each module, with simple words, key ideas, where it is in our proje
 | Claude Code 101 | Skills | 2 developer skills | `.claude/skills/` |
 | Claude Code 101 | Plan, code, review, commit | A guide with a full example | `doc/claude-code-guide.md` |
 
-**Our own addition:** an offline agent that works without Claude. See [the guide](../doc/offline-agent.md).
+**Our own additions:** [an offline agent](../doc/offline-agent.md) that works without Claude, and [a web page with Playwright tests](../doc/playwright.md).
 
 **Not built yet:** thinking, built-in tools and managed agents. Their pages explain them.
 

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Order Help Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f8;color:#1d2430;font:17px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:760px;margin:auto;padding:32px 20px 60px}
+h1{font-size:30px;margin:0}h2{font-size:20px;margin:0 0 10px}p{margin:6px 0}
+.sub{color:#4a5363}
+.card{background:#fff;border:1px solid #d5dae2;border-radius:12px;padding:20px;margin-top:20px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea,select{width:100%;font:inherit;color:inherit;background:#fff;padding:10px 12px;border:1px solid #7a8494;border-radius:8px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid #7a8494;background:#fff;color:inherit;cursor:pointer}
+button:hover{background:#eef0f4}
+button.main{background:#2b5f9e;border-color:#2b5f9e;color:#fff}button.main:hover{background:#214b7d}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #6b46c1;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.examples button{font-size:15px;font-weight:400;padding:6px 12px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:8px 12px;border-radius:8px;margin-top:6px;overflow-wrap:anywhere}
+.person{background:#fff3d6}.agent{background:#f0e8fc}.code{background:#e3eefc}.error{background:#fde8e6;border:1px solid #b3261e}
+#draft{background:#f0e8fc;border:1px solid #6b46c1;border-radius:8px;padding:14px;margin:0;overflow-wrap:anywhere}
+#message{font-weight:600}#message.bad{color:#b3261e}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Order Help Assistant</h1>
+  <p class="sub">Our own offline agent. Nothing leaves this computer. All orders are made up.</p>
+
+  <form class="card" id="ask">
+    <label for="question">Customer question</label>
+    <textarea id="question" rows="3" maxlength="1000" required></textarea>
+    <div class="row"><button class="main" id="send">Ask the agent</button></div>
+    <div class="row examples" aria-label="Example questions">
+      <button type="button">Where is order 1002?</button>
+      <button type="button">Where is my order?</button>
+      <button type="button">I want a refund for order 1002</button>
+      <button type="button">Where is order 9999?</button>
+    </div>
+  </form>
+
+  <section class="card" id="work" hidden>
+    <h2>What the agent did</h2>
+    <ol id="steps"></ol>
+  </section>
+
+  <section class="card" id="review" hidden>
+    <h2>Draft reply</h2>
+    <p id="draft"></p>
+    <div class="row" id="choice">
+      <button class="main" id="approve">Approve</button>
+      <button id="reject">Reject</button>
+    </div>
+    <form id="teach" hidden>
+      <p><label for="kind">What was the question about?</label><select id="kind"></select></p>
+      <div class="row"><button class="main">Teach the agent</button></div>
+    </form>
+  </section>
+
+  <p id="message" role="status"></p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let ticket = "";
+
+async function send(path, data) {
+  say("");
+  try {
+    const answer = await fetch(path, {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    const result = await answer.json();
+    if (!answer.ok) throw new Error(result.error);
+    return result;
+  } catch (error) {
+    say(error instanceof TypeError ? "The agent is not running. Start web.py again." : error.message, true);
+    return null;
+  }
+}
+
+function say(text, bad = false) {
+  $("message").textContent = text;
+  $("message").className = bad ? "bad" : "";
+}
+
+function step(kind, who, text) {
+  const item = document.createElement("li");
+  item.className = kind;
+  const name = document.createElement("b");
+  name.textContent = who;
+  const detail = document.createElement("span");
+  detail.textContent = text;
+  item.append(name, detail);
+  $("steps").append(item);
+}
+
+$("ask").addEventListener("submit", async event => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  $("send").disabled = true;
+  const result = await send("/ask", {question});
+  $("send").disabled = false;
+  $("work").hidden = $("review").hidden = !result;
+  if (!result) return;
+  ticket = result.ticket;
+  $("steps").replaceChildren();
+  step("person", "Customer", question);
+  step("agent", "Our model", `${result.kind} (${result.sure}% sure)`);
+  for (const one of result.steps) {
+    step("agent", "Agent", `Asks for ${one.tool}`);
+    step(one.error ? "error" : "code", "Our code", one.result);
+  }
+  $("draft").textContent = result.draft;
+  $("choice").hidden = false;
+  $("teach").hidden = true;
+});
+
+document.querySelectorAll(".examples button").forEach(button =>
+  button.addEventListener("click", () => {
+    $("question").value = button.textContent;
+    $("ask").requestSubmit();
+  }));
+
+$("approve").addEventListener("click", async () => {
+  const result = await send("/approve", {ticket});
+  if (result) { $("choice").hidden = true; say(result.message); }
+});
+
+$("reject").addEventListener("click", async () => {
+  const result = await send("/reject", {ticket});
+  if (!result) return;
+  $("choice").hidden = true;
+  $("teach").hidden = false;
+  $("kind").replaceChildren(...Object.entries(result.kinds).map(([id, text]) => new Option(text, id)));
+  $("kind").focus();
+  say(result.message);
+});
+
+$("teach").addEventListener("submit", async event => {
+  event.preventDefault();
+  const result = await send("/teach", {ticket, kind: $("kind").value});
+  if (result) { $("teach").hidden = true; say(result.message); }
+});
+</script>
+</body>
+</html>

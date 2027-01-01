@@ -5,7 +5,7 @@
 """
 import sys
 
-from order_helper.agent import draft_reply
+from order_helper.agent import draft_reply, save_reply
 from order_helper.offline import model
 from order_helper.offline.client import OfflineClient
 
@@ -53,9 +53,7 @@ def main():
             teach(question)
         return
 
-    # DILIGENCE: we say that AI helped, and a person owns the result.
-    with open("approved_replies.txt", "a", encoding="utf-8") as file:
-        file.write(f"{draft}\n(Drafted with AI, checked by our team)\n\n")
+    save_reply(draft)
     print("Approved and saved to approved_replies.txt. No email was sent.")
 
 

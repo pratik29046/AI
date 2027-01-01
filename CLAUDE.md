@@ -6,6 +6,8 @@ A demo agent that drafts replies about made-up orders. A person approves every r
 
 - Run the tests: `python -m unittest`
 - Run the 8-case demo: `python run.py --demo`
+- Open the web page: `python web.py`
+- Run the browser tests: `python -m unittest discover e2e` (needs `requirements-dev.txt`)
 - Ask the offline agent: `python app.py` (default, no Claude)
 - Train the offline model: `python train.py`
 - Use Claude: `python app.py --claude`
@@ -16,6 +18,7 @@ A demo agent that drafts replies about made-up orders. A person approves every r
 - Tools: `order_helper/tools.py`. Add new ones to `TOOLS` and `run_tool`.
 - Reply procedures: `.claude/skills/<name>/SKILL.md`. The app loads these too.
 - Our offline agent: `order_helper/offline/`. Guide: `doc/offline-agent.md`
+- Web page: `order_helper/web.py` and `web_page.html`. Browser tests: `e2e/`. Guide: `doc/playwright.md`
 - Developer skills: `add-tool`, `add-training-questions`. Hooks: `.claude/hooks/`.
 - Course notes: `course/<course>/<module>.md`. Update them when the code they describe changes.
 
@@ -32,6 +35,7 @@ A demo agent that drafts replies about made-up orders. A person approves every r
 - The app, demo and tests must work with no internet and no `anthropic` library.
 - Never send a reply without a person's approval.
 - Never return a customer's email from a tool.
+- The web server must listen only on `127.0.0.1`. It has no login.
 - Never put an API key in the code.
 - Never edit `model.json` by hand. Run `python train.py`.
 - Never make a test weaker to make it pass.

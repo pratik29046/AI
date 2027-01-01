@@ -3,12 +3,14 @@
 INSTRUCTIONS and MODEL are used only by Claude.
 """
 import json
+from pathlib import Path
 
 from .offline.client import OfflineClient
 from .skills import list_skills
 from .tools import TOOLS, run_tool
 
 MODEL = "claude-haiku-5-5"  # compare_models.py helps you choose this
+APPROVED_FILE = Path(__file__).resolve().parent.parent / "approved_replies.txt"
 MAX_STEPS = 8               # stops the agent from running forever
 
 # DESCRIPTION: what to make, how to do it, and how to behave.
@@ -86,3 +88,12 @@ def draft_reply(client, question, show=True, steps=None):
             steps.clear()
         draft, tokens = run_agent(OfflineClient(), question, show=show, steps=steps)
         return draft, tokens, f"{type(error).__name__}: {error}"
+
+
+def save_reply(draft):
+    """Save a reply that a person approved. No email is sent.
+
+    DILIGENCE: we say that AI helped, and a person owns the result.
+    """
+    with open(APPROVED_FILE, "a", encoding="utf-8") as file:
+        file.write(f"{draft}\n(Drafted with AI, checked by our team)\n\n")
