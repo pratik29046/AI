@@ -7,3 +7,4 @@ doc/demo-output-real.html
 .claude/settings.local.json
 my_examples.csv
 playwright-output/
+limits-output/

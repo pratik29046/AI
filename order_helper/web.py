@@ -5,6 +5,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .agent import draft_reply, save_reply
+from .checks import check_reply
 from .demo import describe
 from .offline import model
 from .offline.client import OfflineClient
@@ -51,6 +52,7 @@ class Handler(BaseHTTPRequestHandler):
         self.server.drafts[ticket] = {"question": question, "draft": draft}
         return {"ticket": ticket, "kind": model.KINDS[kind], "sure": round(sure * 100),
                 "draft": draft,
+                "warnings": check_reply(question, draft, steps),
                 "steps": [{"tool": f"{name}({', '.join(map(str, used.values()))})",
                            "result": describe(result), "error": "error" in result}
                           for name, used, result in steps]}

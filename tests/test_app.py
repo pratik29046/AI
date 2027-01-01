@@ -3,12 +3,15 @@ import json
 import subprocess
 import sys
 import tempfile
+import csv
 import threading
 import unittest
 from http.client import HTTPConnection
 from pathlib import Path
 from unittest.mock import patch
 
+import check_limits
+from order_helper import checks
 from order_helper.agent import draft_reply, run_agent
 from order_helper.demo import CASES, BrokenClaude, BrokenOrders, run_case
 from order_helper.offline import model
@@ -200,6 +203,26 @@ class ErrorTests(unittest.TestCase):
         for case in CASES:
             with self.subTest(case[0]):
                 self.assertTrue(run_case(OfflineClient(), *case)["passed"])
+
+
+class LimitCheckTests(unittest.TestCase):
+    def limits(self, question, draft):
+        return {one["property"] for one in checks.check_draft(question, draft)}
+
+    def test_every_limit_case(self):
+        with open(check_limits.CASES, encoding="utf-8", newline="") as file:
+            for case in csv.DictReader(file):
+                with self.subTest(case["title"]):
+                    self.assertTrue(check_limits.run_case(case)["passed"])
+
+    def test_facts_from_tools_give_no_warning(self):
+        order = checks.get_order("1002")
+        draft = f"Order 1002 was due on {order['due_date']}. We can offer free delivery."
+        self.assertEqual(self.limits("Where is order 1002?", draft), set())
+
+    def test_offer_without_a_late_order_is_flagged(self):
+        self.assertIn(checks.PREDICTION,
+                      self.limits("Where is order 1001?", "You get free delivery."))
 
 
 if __name__ == "__main__":
