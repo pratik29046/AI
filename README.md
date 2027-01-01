@@ -31,6 +31,8 @@ Every module of all four courses has its own page in [course/](course/README.md)
 Rules, hooks, skills, subagents and MCP are already set up. Start with **[doc/claude-code-guide.md](doc/claude-code-guide.md)**. It has a full example that you can copy, from plan to commit.
 
 
+**Find and fix bugs:** open `claude` in this folder and type `/fix-bugs`. It lists the bugs with solutions and waits for your approval before changing anything.
+
 ## 1. Quick start
 
 You need Python 3.10 or newer.
@@ -270,6 +272,7 @@ AI/
 ├── .claude/                Settings for Claude Code
 │   ├── settings.json       What Claude Code may run or read
 │   ├── agents/
+│   │   ├── bug-finder.md       Finds bugs and proposes fixes
 │   │   ├── code-reviewer.md    Reviews code changes
 │   │   └── docs-checker.md     Checks that guides match the code
 │   ├── hooks/
@@ -278,6 +281,7 @@ AI/
 │   └── skills/
 │       ├── add-tool/               For developers
 │       ├── add-training-questions/ For developers
+│       ├── fix-bugs/               Fixes only the bugs you approve
 │       ├── order-reply/            Used by the app
 │       └── complaint-reply/        Used by the app
 │
