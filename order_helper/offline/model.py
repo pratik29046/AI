@@ -32,7 +32,7 @@ def features(text):
     """
     words = re.findall(r"[^\W\d_]+", text.lower().replace("'", ""))
     clues = {f"w:{word}" for word in words}
-    clues |= {f"p:{a} {b}" for a, b in zip(words, words[1:])}
+    clues |= {f"p:{a} {b}" for a, b in zip(words, words[1:], strict=False)}
     for word in words:
         padded = f"<{word}>"
         clues |= {f"c:{padded[i:i + 3]}" for i in range(len(padded) - 2)}
@@ -52,7 +52,7 @@ def scores(weights, clues):
     """The chance of each kind, from 0 to 1."""
     known = [weights[clue] for clue in clues if clue in weights]
     size = math.sqrt(len(known)) or 1
-    totals = [sum(column) / size for column in zip(*known)] if known else [0.0] * len(KINDS)
+    totals = [sum(column) / size for column in zip(*known, strict=True)] if known else [0.0] * len(KINDS)
     top = max(totals)
     powers = [math.exp(total - top) for total in totals]
     return [power / sum(powers) for power in powers]

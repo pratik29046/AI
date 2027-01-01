@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Support Desk</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f8;color:#1d2430;font:16px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+h1{font-size:26px;margin:0}h2{font-size:19px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 4px}
+.card{background:#fff;border:1px solid #d5dae2;border-radius:12px;padding:18px;margin-top:16px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #7a8494;border-radius:8px;margin-bottom:10px}
+button{font:inherit;font-weight:600;min-height:42px;padding:7px 16px;border-radius:8px;border:1px solid #7a8494;background:#fff;color:inherit;cursor:pointer}
+button.main{background:#2b5f9e;border-color:#2b5f9e;color:#fff}
+:focus-visible{outline:3px solid #6b46c1;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.number{background:#eef3fa;border-radius:10px;padding:10px 12px}.number b{display:block;font-size:26px}
+.box{background:#f4f5f8;border:1px solid #d5dae2;border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.warn{background:#fff3d6;border-color:#b7791f;margin-top:6px}
+#queue button{display:block;width:100%;text-align:left;font-weight:400;margin-top:6px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid #d5dae2;padding:5px 8px}
+#message{font-weight:600;color:#b3261e}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="row"><h1>Support Desk</h1><span id="who"></span><button id="logout" hidden>Sign out</button></div>
+  <p id="message" role="status"></p>
+
+  <form class="card" id="login">
+    <label for="name">Name</label><input id="name" autocomplete="username" required>
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+    <button class="main">Sign in</button>
+  </form>
+
+  <div id="desk" hidden>
+    <section class="card"><h2>Dashboard</h2><div class="numbers" id="numbers"></div></section>
+    <form class="card" id="new">
+      <label for="text">New customer message (use made-up data only)</label>
+      <textarea id="text" rows="3" maxlength="2000" required></textarea>
+      <button class="main">Process message</button>
+    </form>
+    <section class="card"><h2>Waiting for a person</h2><div id="queue"></div></section>
+    <section class="card" id="detail" hidden>
+      <h2 id="title"></h2>
+      <h3>What was sent to the LLM</h3><p class="box" id="sent"></p>
+      <h3>Customer message, masked</h3><p class="box" id="masked"></p>
+      <h3>Draft reply, masked</h3><p class="box" id="reply"></p>
+      <div id="warnings"></div>
+      <h3>How it is stored (encrypted)</h3><p class="box" id="stored"></p>
+      <div id="real" hidden><h3>Real message</h3><p class="box" id="original"></p><h3>Real reply</h3><p class="box" id="realreply"></p></div>
+      <div class="row" style="margin-top:14px">
+        <button class="main" id="approve">Approve</button><button id="reject">Reject</button>
+        <button id="reveal">Show real values</button>
+      </div>
+    </section>
+    <section class="card"><h2>Audit log</h2><div class="scroll"><table id="log"></table></div></section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let current = 0;
+
+function element(tag, text, cls = "") {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  item.className = cls;
+  return item;
+}
+
+async function send(path, data = {}) {
+  $("message").textContent = "";
+  try {
+    const answer = await fetch(path, {method: "POST",
+      headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    const result = await answer.json();
+    if (answer.status === 401 && path !== "/login") signedIn(false);
+    if (!answer.ok) throw new Error(result.error);
+    return result;
+  } catch (error) {
+    $("message").textContent = error.message;
+    return null;
+  }
+}
+
+function signedIn(yes) {
+  $("login").hidden = yes;
+  $("desk").hidden = $("logout").hidden = !yes;
+  if (!yes) { $("who").textContent = ""; $("detail").hidden = true; }
+}
+
+async function refresh() {
+  const data = await send("/dashboard");
+  if (!data) return;
+  signedIn(true);
+  $("who").textContent = `${data.user} (${data.role})`;
+  const numbers = [["Messages", data.total], ["Waiting", data.waiting], ["Blocked by gate", data.blocked],
+    ["Could be automatic", data.could_be_automatic],
+    ["People agreed", `${data.automatic_agreed} of ${data.automatic_checked}`]];
+  $("numbers").replaceChildren(...numbers.map(([name, value]) => {
+    const box = element("div", name, "number");
+    box.prepend(element("b", value));
+    return box;
+  }));
+  $("queue").replaceChildren(...data.queue.map(one => {
+    const button = element("button", `#${one.id} ${one.status}: ${one.masked}`);
+    button.onclick = async () => show(await send("/view", {id: one.id}));
+    return button;
+  }));
+  if (!data.queue.length) $("queue").textContent = "Nothing is waiting.";
+  const rows = [["Time (UTC)", "Who", "Event", "Message", "Detail"],
+    ...data.log.map(x => [x.at, x.who, x.event, x.message_id ?? "", x.detail])];
+  $("log").replaceChildren(...rows.map((cells, i) => {
+    const row = document.createElement("tr");
+    row.append(...cells.map(cell => element(i ? "td" : "th", cell)));
+    return row;
+  }));
+}
+
+function show(one) {
+  if (!one) return;
+  current = one.id;
+  $("detail").hidden = false;
+  $("real").hidden = true;
+  $("title").textContent = `Message #${one.id}: ${one.status}, written by ${one.written_by}` +
+    (one.would_auto ? " (practice mode: could be automatic)" : "");
+  $("sent").textContent = one.sent_out || "Nothing. No LLM was used, so it stayed inside the company.";
+  $("masked").textContent = one.masked;
+  $("reply").textContent = one.reply_masked;
+  $("stored").textContent = one.stored ? `${one.stored}...` : "Deleted after the set time";
+  $("warnings").replaceChildren(...one.warnings.map(w =>
+    element("p", `Check this (${w.property}): ${w.problem} ${w.fix}`, "box warn")));
+  $("approve").hidden = $("reject").hidden = !["waiting", "blocked"].includes(one.status);
+}
+
+$("login").addEventListener("submit", async event => {
+  event.preventDefault();
+  const ok = await send("/login", {name: $("name").value, password: $("password").value});
+  $("password").value = "";
+  if (ok) refresh();
+});
+$("new").addEventListener("submit", async event => {
+  event.preventDefault();
+  const one = await send("/new", {text: $("text").value});
+  if (one) { $("text").value = ""; await refresh(); show(one); }
+});
+for (const [button, decision] of [["approve", "approved"], ["reject", "rejected"]])
+  $(button).addEventListener("click", async () => {
+    const one = await send("/decide", {id: current, decision});
+    if (one) { await refresh(); show(one); }
+  });
+$("reveal").addEventListener("click", async () => {
+  const real = await send("/reveal", {id: current});
+  if (!real) return;
+  $("real").hidden = false;
+  $("original").textContent = real.original;
+  $("realreply").textContent = real.reply;
+  const message = $("message").textContent;
+  await refresh();
+  $("message").textContent = message;
+});
+$("logout").addEventListener("click", async () => { await send("/logout"); signedIn(false); });
+</script>
+</body>
+</html>

@@ -64,6 +64,21 @@ def limits():
         webbrowser.open(report.as_uri())
 
 
+def desk(*command):
+    """Run the desk. Offer to install the encryption library the first time."""
+    if importlib.util.find_spec("cryptography") is None:
+        if input("The encryption library is missing. Install it now? It needs internet once. (y/n): "
+                 ).strip().lower() != "y":
+            return
+        if start("-m", "pip", "install", "-r", "requirements-secure.txt") != 0:
+            print("The install failed. Read the message above.")
+            return
+    try:
+        start("desk.py", *command)
+    except KeyboardInterrupt:
+        pass
+
+
 def start(*command):
     return subprocess.run([sys.executable, *command]).returncode
 
@@ -83,6 +98,8 @@ def main():
         ("Run the browser tests and open the report (Playwright)",
          lambda: browser("e2e/run_tests.py")),
         ("Check the 4 AI limits and open the report (offline)", limits),
+        ("Open the secure support desk (database and security gate)", desk),
+        ("Put the sample CSV messages into the desk", lambda: desk("intake")),
     ]
     while True:
         print("\nORDER HELP ASSISTANT")

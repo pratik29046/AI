@@ -1,0 +1,9 @@
+line-length = 100
+[lint]
+select = ["E", "F", "W", "B", "S"]
+# S101 assert, S105/S106/S107 words like "password", S311 random for training,
+# S603/S607 running our own scripts, S310 the local LLM address
+ignore = ["S101", "S105", "S106", "S107", "S311", "S603", "S607", "S310", "E501"]
+[lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"e2e/*" = ["S", "B"]

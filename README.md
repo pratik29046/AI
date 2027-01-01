@@ -33,6 +33,8 @@ Rules, hooks, skills, subagents and MCP are already set up. Start with **[doc/cl
 
 **Find and fix bugs:** open `claude` in this folder and type `/fix-bugs`. It lists the bugs with solutions and waits for your approval before changing anything.
 
+**Secure support desk:** a database, a security gate that masks personal data, logins, a dashboard and Docker. Run `python desk.py`. See [doc/secure-desk.md](doc/secure-desk.md).
+
 ## 1. Quick start
 
 You need Python 3.10 or newer.
@@ -297,6 +299,9 @@ AI/
 ├── CLAUDE.md               Project rules for Claude Code
 ├── run.bat                 Start here on Windows: double-click it
 ├── run.py                  Menu with the auto demo
+├── desk.py                 Support desk: database, security gate, dashboard
+├── Dockerfile              Runs the desk in Docker (with compose.yaml)
+├── samples/                Made-up messages in a CSV file
 ├── check_limits.py         Tests tricky messages against the 4 AI limits
 ├── train.py                Trains our offline model
 ├── app.py                  The app: asks the question, shows the draft, y/n check
@@ -312,6 +317,11 @@ AI/
 │   ├── agent.py            Claude's instructions and the agent loop
 │   ├── tools.py            The tools and the tool list
 │   ├── checks.py           Warns about the 4 AI limits
+│   ├── db.py, vault.py     Database and encryption
+│   ├── gate.py             Masks and blocks personal data
+│   ├── pipeline.py         One message from start to finish
+│   ├── llm.py, users.py    Local LLM or Claude, and logins
+│   ├── server.py           The desk's web server (desk_page.html)
 │   ├── skills.py           Finds and loads the skills
 │   ├── data.py             Made-up orders
 │   ├── demo.py             The 8 demo cases and the output page
@@ -333,6 +343,7 @@ AI/
 │   └── badges/             Course completion badges
 │
 ├── doc/
+│   ├── secure-desk.md      The support desk and security gate
 │   ├── ai-limits.md        The AI limits checker
 │   ├── how-it-works.md     The project in pictures
 │   ├── offline-agent.md    How our offline agent works
@@ -349,6 +360,7 @@ AI/
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
     ├── test_app.py         31 automatic tests
+    ├── test_secure.py      Database, gate and login tests
     ├── limit_cases.csv     Tricky cases for the checker
     └── check_questions.csv    Extra questions to test the model
 ```
@@ -403,9 +415,9 @@ This is saved output from our offline agent. No internet and no Claude.
 python -m unittest
 ```
 
-The 31 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
+The 49 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
-**On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo the AI limits check and the 12 browser tests on Linux and Windows each time `main` changes, someone opens a pull request, and every Monday. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
+**On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo the AI limits check and the 14 browser tests on Linux and Windows each time `main` changes, someone opens a pull request, and every Monday. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
 **Playwright output:** choose **8** in the menu, or open `playwright-output/report.html`. See [where to check the output](doc/playwright.md#5-where-to-check-the-output).
 

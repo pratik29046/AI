@@ -1,0 +1,10 @@
+.git
+data
+*.db
+*.key
+.env*
+backups
+approved_replies.txt
+my_examples.csv
+playwright-output
+limits-output
