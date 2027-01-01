@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Install the encryption library
+        run: pip install -r requirements-secure.txt
       - name: Run the tests
         run: python -m unittest
       - name: Run the 8-case demo (offline)
@@ -59,4 +61,4 @@ jobs:
       - name: Check that run.bat opens and closes
         if: runner.os == 'Windows'
         shell: cmd
-        run: echo 10| run.bat
+        run: echo 12| run.bat

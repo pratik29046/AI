@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from .agent import MODEL, draft_reply
-from .data import ORDERS
+from .tools import ORDERS
 
 DOC = Path(__file__).resolve().parent.parent / "doc"
 

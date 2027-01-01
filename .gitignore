@@ -8,3 +8,7 @@ doc/demo-output-real.html
 my_examples.csv
 playwright-output/
 limits-output/
+data/
+*.db
+*.key
+backups/

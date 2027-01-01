@@ -1,0 +1,27 @@
+name: Release
+
+# Runs only when someone pushes a version tag, such as v1.0.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r requirements-secure.txt
+          python -m unittest
+      - name: Build the package and publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git archive --format=zip --prefix=order-helper/ -o order-helper.zip HEAD
+          gh release create "$GITHUB_REF_NAME" order-helper.zip --generate-notes

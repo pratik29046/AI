@@ -1,0 +1,12 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"   # only this computer can connect
+    volumes:
+      - desk-data:/data         # database, key and backups
+    environment:
+      ORDER_BRAIN: offline      # a local LLM needs OLLAMA_URL set to reach it
+    restart: unless-stopped
+volumes:
+  desk-data:

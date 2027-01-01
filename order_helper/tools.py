@@ -1,6 +1,10 @@
 """The three tools Claude is allowed to use."""
-from .data import ORDERS, TODAY
+from .data import TODAY
+from .db import Orders
 from .skills import load_skill
+
+
+ORDERS = Orders()  # reads the database
 
 
 def get_order(order_id: str) -> dict:
