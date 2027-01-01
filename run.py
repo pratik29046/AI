@@ -73,8 +73,8 @@ def main():
         ("Run the tests", lambda: start("-m", "unittest")),
         ("Open the web page (offline)", lambda: start("web.py")),
         ("Watch the browser demo (Playwright)", lambda: browser("e2e/show_demo.py")),
-        ("Run the browser tests (Playwright)",
-         lambda: browser("-m", "unittest", "discover", "e2e")),
+        ("Run the browser tests and open the report (Playwright)",
+         lambda: browser("e2e/run_tests.py")),
     ]
     while True:
         print("\nORDER HELP ASSISTANT")

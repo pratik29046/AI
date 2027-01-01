@@ -33,15 +33,15 @@ python -m playwright install chromium
 python e2e/show_demo.py
 ```
 
-Or choose **7** in the menu. A browser opens, asks 4 questions by itself, and approves or rejects each draft. It saves nothing. This is good for a meeting.
+Or choose **7** in the menu. A browser opens, asks 4 questions by itself, and approves or rejects each draft. It saves no replies, only a video. This is good for a meeting.
 
 ## 4. Run the browser tests
 
 ```
-python -m unittest discover e2e
+python e2e/run_tests.py
 ```
 
-Or choose **8** in the menu. No window opens.
+Or choose **8** in the menu. The browser works in the background, then the report opens by itself.
 
 | Test | What Playwright checks |
 |---|---|
@@ -61,7 +61,23 @@ Or choose **8** in the menu. No window opens.
 
 GitHub runs these tests on Windows and Linux for every pull request and every change to `main`.
 
-## 5. Write your own test
+## 5. Where to check the output
+
+Everything is saved in the `playwright-output` folder of the project:
+
+| File | What you see | Made by |
+|---|---|---|
+| `report.html` | Every test: passed or failed, with a picture | Menu **8** |
+| `pictures/` | The page at the end of each test | Menu **8** |
+| `demo.webm` | Video of the browser demo. Open it in Chrome | Menu **7** |
+
+![The Playwright report](images/11-playwright-report.png)
+
+A failed test has a red border and shows the error. Each new run replaces the old files, and the folder is not saved in Git.
+
+**On GitHub:** open the [Actions tab](https://github.com/pratik29046/AI/actions), choose a run, and scroll down to **Artifacts**. Download `playwright-output-windows-latest` or `playwright-output-ubuntu-latest`, unzip it, and open `report.html`. You must be signed in to GitHub. They are kept for 14 days.
+
+## 6. Write your own test
 
 Add this to `e2e/test_web_page.py`:
 
@@ -73,7 +89,7 @@ def test_cancel_goes_to_a_person(self):
 
 Use labels and button names, such as `get_by_role("button", name="Approve")`. They keep working when the design changes.
 
-## 6. Safety
+## 7. Safety
 
 - The page opens only on your own computer. Other computers cannot reach it.
 - Other websites cannot send questions to it or approve replies.

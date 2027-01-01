@@ -7,7 +7,7 @@ A demo agent that drafts replies about made-up orders. A person approves every r
 - Run the tests: `python -m unittest`
 - Run the 8-case demo: `python run.py --demo`
 - Open the web page: `python web.py`
-- Run the browser tests: `python -m unittest discover e2e` (needs `requirements-dev.txt`)
+- Run the browser tests: `python e2e/run_tests.py --no-open` (needs `requirements-dev.txt`)
 - Ask the offline agent: `python app.py` (default, no Claude)
 - Train the offline model: `python train.py`
 - Use Claude: `python app.py --claude`

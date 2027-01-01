@@ -320,6 +320,7 @@ AI/
 │   └── images/             Flow and output pictures
 │
 ├── e2e/                    Playwright
+│   ├── run_tests.py        Runs the browser tests and makes the report
 │   ├── test_web_page.py    11 browser tests
 │   └── show_demo.py        Plays a demo in the browser
 │
@@ -381,6 +382,8 @@ python -m unittest
 The 28 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
 **On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo and the 11 browser tests on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
+
+**Playwright output:** choose **8** in the menu, or open `playwright-output/report.html`. See [where to check the output](doc/playwright.md#5-where-to-check-the-output).
 
 ## 13. Common problems
 
