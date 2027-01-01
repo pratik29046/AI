@@ -11,9 +11,12 @@ def _read(path: Path) -> tuple[dict, str]:
     return {key.strip(): value.strip() for key, value in pairs}, steps.strip()
 
 
+# The app uses only these. The other skills in the folder are for Claude Code.
+REPLY_SKILLS = ("order-reply", "complaint-reply")
+
 SKILLS = {}
-for file in sorted(SKILLS_FOLDER.glob("*/SKILL.md")):
-    info, steps = _read(file)
+for name in REPLY_SKILLS:
+    info, steps = _read(SKILLS_FOLDER / name / "SKILL.md")
     SKILLS[info["name"]] = {"description": info["description"], "steps": steps}
 
 

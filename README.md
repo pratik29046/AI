@@ -6,14 +6,29 @@ All orders are made up. The project never sends an email.
 
 **Contents:** [Quick start](#1-quick-start) · [How it works](#2-how-it-works) · [Agent](#3-the-agent) · [Tools](#4-the-tools) · [Skills](#5-skills) · [MCP](#6-mcp) · [Models](#7-choosing-a-model) · [Safety](#8-safety) · [Folders](#9-folder-structure) · [Course ideas](#10-course-ideas-in-this-project) · [Demo](#11-five-minute-demo) · [Tests](#12-tests) · [Problems](#13-common-problems) · [Next steps](#14-not-included-yet)
 
+## Course badges
+
+Completed by Pratik Vitthal Pawade on Claude Academy. Click a badge to check it.
+
+| AI Fluency | Claude Platform 101 | Claude Code 101 |
+|:---:|:---:|:---:|
+| [![AI Fluency: Framework and foundations completion badge, presented to Pratik Vitthal Pawade](course/badges/ai-fluency.png)](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | [![Claude Platform 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-platform-101.png)](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | [![Claude Code 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-code-101.png)](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
+| 23 December 2026 · [Verify](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | 23 December 2026 · [Verify](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | 1 January 2027 · [Verify](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
+
+See [what each course added to this project](course/README.md#what-each-course-added-to-this-project).
+
 ## Course modules
 
-Every module of both courses has its own page in [course/](course/README.md).
+Every module of all three courses has its own page in [course/](course/README.md).
 
 - **[AI Fluency](course/ai-fluency/README.md):** [Why AI Fluency?](course/ai-fluency/01-why-ai-fluency.md) · [The 4D Framework](course/ai-fluency/02-the-4d-framework.md) · [How AI works, and its limits](course/ai-fluency/03-how-ai-works.md) · [Delegation](course/ai-fluency/04-delegation.md) · [Description](course/ai-fluency/05-description.md) · [Prompting techniques](course/ai-fluency/06-prompting-techniques.md) · [Discernment](course/ai-fluency/07-discernment.md) · [The Description-Discernment loop](course/ai-fluency/08-description-discernment-loop.md) · [Diligence](course/ai-fluency/09-diligence.md)
 - **[Claude Platform 101](course/claude-platform-101/README.md):** [What is the Claude Platform?](course/claude-platform-101/01-claude-platform.md) · [Your first API call](course/claude-platform-101/02-first-api-call.md) · [Choosing the right model](course/claude-platform-101/03-choosing-a-model.md) · [The agent loop](course/claude-platform-101/04-agent-loop.md) · [Tool use](course/claude-platform-101/05-tool-use.md) · [Thinking](course/claude-platform-101/06-thinking.md) · [Built-in tools](course/claude-platform-101/07-built-in-tools.md) · [Skills](course/claude-platform-101/08-skills.md) · [MCP](course/claude-platform-101/09-mcp.md) · [Context management](course/claude-platform-101/10-context-management.md) · [Managed agents](course/claude-platform-101/11-managed-agents.md) · [Building your first managed agent](course/claude-platform-101/12-first-managed-agent.md) · [Building with Claude Code](course/claude-platform-101/13-claude-code.md)
+- **[Claude Code 101](course/claude-code-101/README.md):** [What is Claude Code?](course/claude-code-101/01-what-is-claude-code.md) · [How Claude Code works](course/claude-code-101/02-how-it-works.md) · [Installing Claude Code](course/claude-code-101/03-installing.md) · [Your first prompt](course/claude-code-101/04-first-prompt.md) · [Explore, plan, code, commit](course/claude-code-101/05-explore-plan-code-commit.md) · [Context management](course/claude-code-101/06-context-management.md) · [Code review](course/claude-code-101/07-code-review.md) · [The CLAUDE.md file](course/claude-code-101/08-claude-md.md) · [Subagents](course/claude-code-101/09-subagents.md) · [Skills](course/claude-code-101/10-skills.md) · [MCP](course/claude-code-101/11-mcp.md) · [Hooks](course/claude-code-101/12-hooks.md)
 
-Make all new changes in the `main` branch.
+## Work on this project with Claude Code
+
+Rules, hooks, skills, subagents and MCP are already set up. Start with **[doc/claude-code-guide.md](doc/claude-code-guide.md)**. It has a full example that you can copy, from plan to commit.
+
 
 ## 1. Quick start
 
@@ -167,8 +182,8 @@ Here, our own code in `order_helper/skills.py` loads the skills. The Claude Plat
 ### Change or add a skill
 
 - **Change one:** edit its `SKILL.md`. You do not need to change any code.
-- **Add one:** create `.claude/skills/your-skill/SKILL.md` with a name and description at the top. The app finds it by itself. Then add its name to the test in `tests/test_app.py`.
-- **Claude Code** finds the same skills by itself, because they are in `.claude/skills/`.
+- **Add one:** create `.claude/skills/your-skill/SKILL.md` with a name and description at the top. Then add its name to `REPLY_SKILLS` in `order_helper/skills.py` and to the test in `tests/test_app.py`.
+- **Claude Code** finds the same skills by itself. Two more skills, `add-tool` and `add-training-questions`, are only for developing with Claude Code.
 
 ## 6. MCP
 
@@ -231,12 +246,16 @@ AI/
 ├── .claude/                Settings for Claude Code
 │   ├── settings.json       What Claude Code may run or read
 │   ├── agents/
-│   │   └── code-reviewer.md    A helper that reviews code
-│   └── skills/             Reply steps, also used by the app
-│       ├── order-reply/
-│       │   └── SKILL.md
-│       └── complaint-reply/
-│           └── SKILL.md
+│   │   ├── code-reviewer.md    Reviews code changes
+│   │   └── docs-checker.md     Checks that guides match the code
+│   ├── hooks/
+│   │   ├── guard.py            Blocks dangerous actions
+│   │   └── run_tests.py        Runs the tests after each edit
+│   └── skills/
+│       ├── add-tool/               For developers
+│       ├── add-training-questions/ For developers
+│       ├── order-reply/            Used by the app
+│       └── complaint-reply/        Used by the app
 │
 ├── .github/                Settings for GitHub
 │   ├── workflows/
@@ -272,19 +291,22 @@ AI/
 │       └── model.json          What the model learned
 │
 ├── course/                 One page for each course module
-│   ├── README.md           List of both courses
+│   ├── README.md           List of all courses
 │   ├── ai-fluency/         9 modules: delegation, description and more
-│   └── claude-platform-101/    13 modules: agent loop, tools, MCP and more
+│   ├── claude-platform-101/    13 modules: agent loop, tools, MCP and more
+│   ├── claude-code-101/    12 modules: planning, review, hooks and more
+│   └── badges/             Course completion badges
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
 │   ├── offline-agent.md    How our offline agent works
+│   ├── claude-code-guide.md    How we use Claude Code
 │   ├── demo-output.html    Saved output of the demo
 │   └── images/             Flow and output pictures
 │
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
-    ├── test_app.py         20 automatic tests
+    ├── test_app.py         24 automatic tests
     └── check_questions.csv    Extra questions to test the model
 ```
 
@@ -307,6 +329,9 @@ Running `app.py` and approving a reply also creates `approved_replies.txt`. `.gi
 | Claude Platform 101 | Model choice | `compare_models.py` |
 | Claude Platform 101 | MCP | `mcp_server.py` and `.mcp.json` |
 | Claude Platform 101 | Claude Code | `CLAUDE.md` and `.claude/` |
+| Claude Code 101 | Plan, code, review, commit | `doc/claude-code-guide.md` |
+| Claude Code 101 | Subagents and skills | `.claude/agents/` and `.claude/skills/` |
+| Claude Code 101 | Hooks | `.claude/hooks/` and `.claude/settings.json` |
 
 ## 11. Five-minute demo
 
@@ -334,7 +359,7 @@ This is saved output from our offline agent. No internet and no Claude.
 python -m unittest
 ```
 
-The 20 tests check the tools, the skills, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
+The 24 tests check the tools, the skills, the Claude Code hooks, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
 **On GitHub:** `.github/workflows/tests.yml` runs the tests and the demo on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
