@@ -6,6 +6,7 @@
 import sys
 
 from order_helper.agent import draft_reply, save_reply
+from order_helper.checks import check_reply
 from order_helper.offline import model
 from order_helper.offline.client import OfflineClient
 
@@ -39,12 +40,16 @@ def main():
     if offline:
         kind, sure = model.classify(question)
         print(f"\nOur model thinks: {model.KINDS[kind]} ({sure:.0%} sure)")
-    draft, tokens, problem = draft_reply(client, question)
+    steps = []
+    draft, tokens, problem = draft_reply(client, question, steps=steps)
     if problem:
         print(f"\nClaude did not work: {problem}\nOur offline agent wrote this draft instead.")
     print(f"\n--- DRAFT ---\n{draft}\n-------------")
     if tokens:
         print(f"Tokens used: {tokens}")
+
+    for one in check_reply(question, draft, steps):
+        print(f"WARNING ({one['property']}): {one['problem']} {one['fix']}")
 
     # DISCERNMENT: a person checks the draft against the tool results above.
     if input("\nIs this correct? Approve it? (y/n): ").strip().lower() != "y":

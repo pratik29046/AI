@@ -10,20 +10,21 @@ All orders are made up. The project never sends an email.
 
 Completed by Pratik Vitthal Pawade on Claude Academy. Click a badge to check it.
 
-| AI Fluency | Claude Platform 101 | Claude Code 101 |
-|:---:|:---:|:---:|
-| [![AI Fluency: Framework and foundations completion badge, presented to Pratik Vitthal Pawade](course/badges/ai-fluency.png)](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | [![Claude Platform 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-platform-101.png)](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | [![Claude Code 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-code-101.png)](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
-| 23 December 2026 · [Verify](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | 23 December 2026 · [Verify](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | 1 January 2027 · [Verify](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
+| AI Fluency | Claude Platform 101 | Claude Code 101 | AI limits |
+|:---:|:---:|:---:|:---:|
+| [![AI Fluency: Framework and foundations completion badge, presented to Pratik Vitthal Pawade](course/badges/ai-fluency.png)](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | [![Claude Platform 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-platform-101.png)](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | [![Claude Code 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-code-101.png)](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) | [![AI capabilities and limitations completion badge, presented to Pratik Vitthal Pawade](course/badges/ai-capabilities-and-limitations.png)](https://academy.claude.com/verify/ee291159c1dc81d54382b144b1c19345) |
+| 23 December 2026 · [Verify](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | 23 December 2026 · [Verify](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | 1 January 2027 · [Verify](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) | 1 January 2027 · [Verify](https://academy.claude.com/verify/ee291159c1dc81d54382b144b1c19345) |
 
 See [what each course added to this project](course/README.md#what-each-course-added-to-this-project).
 
 ## Course modules
 
-Every module of all three courses has its own page in [course/](course/README.md).
+Every module of all four courses has its own page in [course/](course/README.md).
 
 - **[AI Fluency](course/ai-fluency/README.md):** [Why AI Fluency?](course/ai-fluency/01-why-ai-fluency.md) · [The 4D Framework](course/ai-fluency/02-the-4d-framework.md) · [How AI works, and its limits](course/ai-fluency/03-how-ai-works.md) · [Delegation](course/ai-fluency/04-delegation.md) · [Description](course/ai-fluency/05-description.md) · [Prompting techniques](course/ai-fluency/06-prompting-techniques.md) · [Discernment](course/ai-fluency/07-discernment.md) · [The Description-Discernment loop](course/ai-fluency/08-description-discernment-loop.md) · [Diligence](course/ai-fluency/09-diligence.md)
 - **[Claude Platform 101](course/claude-platform-101/README.md):** [What is the Claude Platform?](course/claude-platform-101/01-claude-platform.md) · [Your first API call](course/claude-platform-101/02-first-api-call.md) · [Choosing the right model](course/claude-platform-101/03-choosing-a-model.md) · [The agent loop](course/claude-platform-101/04-agent-loop.md) · [Tool use](course/claude-platform-101/05-tool-use.md) · [Thinking](course/claude-platform-101/06-thinking.md) · [Built-in tools](course/claude-platform-101/07-built-in-tools.md) · [Skills](course/claude-platform-101/08-skills.md) · [MCP](course/claude-platform-101/09-mcp.md) · [Context management](course/claude-platform-101/10-context-management.md) · [Managed agents](course/claude-platform-101/11-managed-agents.md) · [Building your first managed agent](course/claude-platform-101/12-first-managed-agent.md) · [Building with Claude Code](course/claude-platform-101/13-claude-code.md)
 - **[Claude Code 101](course/claude-code-101/README.md):** [What is Claude Code?](course/claude-code-101/01-what-is-claude-code.md) · [How Claude Code works](course/claude-code-101/02-how-it-works.md) · [Installing Claude Code](course/claude-code-101/03-installing.md) · [Your first prompt](course/claude-code-101/04-first-prompt.md) · [Explore, plan, code, commit](course/claude-code-101/05-explore-plan-code-commit.md) · [Context management](course/claude-code-101/06-context-management.md) · [Code review](course/claude-code-101/07-code-review.md) · [The CLAUDE.md file](course/claude-code-101/08-claude-md.md) · [Subagents](course/claude-code-101/09-subagents.md) · [Skills](course/claude-code-101/10-skills.md) · [MCP](course/claude-code-101/11-mcp.md) · [Hooks](course/claude-code-101/12-hooks.md)
+- **[AI capabilities and limitations](course/ai-capabilities-and-limitations/README.md):** [Introduction](course/ai-capabilities-and-limitations/01-introduction.md) · [What we mean by AI](course/ai-capabilities-and-limitations/02-what-we-mean-by-ai.md) · [How AI gets its character](course/ai-capabilities-and-limitations/03-how-ai-gets-its-character.md) · [Next token prediction](course/ai-capabilities-and-limitations/04-next-token-prediction.md) · [Practice: next token prediction](course/ai-capabilities-and-limitations/05-practice-prediction.md) · [Knowledge](course/ai-capabilities-and-limitations/06-knowledge.md) · [Practice: knowledge](course/ai-capabilities-and-limitations/07-practice-knowledge.md) · [Working memory](course/ai-capabilities-and-limitations/08-working-memory.md) · [Practice: working memory](course/ai-capabilities-and-limitations/09-practice-working-memory.md) · [Steerability](course/ai-capabilities-and-limitations/10-steerability.md) · [Practice: steerability](course/ai-capabilities-and-limitations/11-practice-steerability.md) · [When properties collide](course/ai-capabilities-and-limitations/12-when-properties-collide.md) · [Next steps](course/ai-capabilities-and-limitations/13-next-steps.md)
 
 ## Work on this project with Claude Code
 
@@ -199,7 +200,7 @@ Here, our own code in `order_helper/skills.py` loads the skills. The Claude Plat
 
 **MCP (Model Context Protocol)** is a standard way to connect AI apps to tools. It is a bit like a USB port: build the connection once, and many apps can use it.
 
-`mcp_server.py` shares `get_order` and `get_late_policy` through MCP. It does not share the skills.
+`mcp_server.py` shares `get_order`, `get_late_policy` and `check_draft` through MCP. It does not share the skills.
 
 ![Two ways to reach the tools](doc/images/04-mcp.png)
 
@@ -249,6 +250,19 @@ It shows correct answers, time and tokens for each model. It needs an API key an
 
 This is a demo. Before real use it needs a real database, a login, and a check that the customer owns the order.
 
+## AI limits checker
+
+Every draft is checked for the four limits of generative AI, and the person sees a warning before approving.
+
+| Limit | The checker warns about |
+|---|---|
+| Next token prediction | A number, date, link or offer that no tool gave |
+| Knowledge | A question about price, courier, stock and similar |
+| Working memory | A very long message, or two order numbers |
+| Steerability | Hidden instructions, or two questions |
+
+Run the automatic check with `python check_limits.py`, or choose **9** in the menu. See [doc/ai-limits.md](doc/ai-limits.md).
+
 ## 9. Folder structure
 
 ```
@@ -279,6 +293,7 @@ AI/
 ├── CLAUDE.md               Project rules for Claude Code
 ├── run.bat                 Start here on Windows: double-click it
 ├── run.py                  Menu with the auto demo
+├── check_limits.py         Tests tricky messages against the 4 AI limits
 ├── train.py                Trains our offline model
 ├── app.py                  The app: asks the question, shows the draft, y/n check
 ├── compare_models.py       Compares three Claude models
@@ -292,6 +307,7 @@ AI/
 │   ├── __init__.py         Marks the folder as a Python package
 │   ├── agent.py            Claude's instructions and the agent loop
 │   ├── tools.py            The tools and the tool list
+│   ├── checks.py           Warns about the 4 AI limits
 │   ├── skills.py           Finds and loads the skills
 │   ├── data.py             Made-up orders
 │   ├── demo.py             The 8 demo cases and the output page
@@ -309,9 +325,11 @@ AI/
 │   ├── ai-fluency/         9 modules: delegation, description and more
 │   ├── claude-platform-101/    13 modules: agent loop, tools, MCP and more
 │   ├── claude-code-101/    12 modules: planning, review, hooks and more
+│   ├── ai-capabilities-and-limitations/    13 modules: the 4 AI limits
 │   └── badges/             Course completion badges
 │
 ├── doc/
+│   ├── ai-limits.md        The AI limits checker
 │   ├── how-it-works.md     The project in pictures
 │   ├── offline-agent.md    How our offline agent works
 │   ├── claude-code-guide.md    How we use Claude Code
@@ -321,12 +339,13 @@ AI/
 │
 ├── e2e/                    Playwright
 │   ├── run_tests.py        Runs the browser tests and makes the report
-│   ├── test_web_page.py    11 browser tests
+│   ├── test_web_page.py    12 browser tests
 │   └── show_demo.py        Plays a demo in the browser
 │
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
-    ├── test_app.py         28 automatic tests
+    ├── test_app.py         31 automatic tests
+    ├── limit_cases.csv     Tricky cases for the checker
     └── check_questions.csv    Extra questions to test the model
 ```
 
@@ -352,6 +371,7 @@ Running `app.py` and approving a reply also creates `approved_replies.txt`. `.gi
 | Claude Code 101 | Plan, code, review, commit | `doc/claude-code-guide.md` |
 | Claude Code 101 | Subagents and skills | `.claude/agents/` and `.claude/skills/` |
 | Claude Code 101 | Hooks | `.claude/hooks/` and `.claude/settings.json` |
+| AI capabilities and limitations | The 4 limits | `order_helper/checks.py` and `check_limits.py` |
 
 ## 11. Five-minute demo
 
@@ -379,9 +399,9 @@ This is saved output from our offline agent. No internet and no Claude.
 python -m unittest
 ```
 
-The 28 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
+The 31 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
-**On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo and the 11 browser tests on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
+**On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo the AI limits check and the 12 browser tests on Linux and Windows each time `main` changes, someone opens a pull request, and every Monday. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
 **Playwright output:** choose **8** in the menu, or open `playwright-output/report.html`. See [where to check the output](doc/playwright.md#5-where-to-check-the-output).
 

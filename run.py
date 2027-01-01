@@ -57,6 +57,13 @@ def browser(*command):
     start(*command)
 
 
+def limits():
+    start("check_limits.py")
+    report = Path("limits-output/report.html").resolve()
+    if report.exists():
+        webbrowser.open(report.as_uri())
+
+
 def start(*command):
     return subprocess.run([sys.executable, *command]).returncode
 
@@ -75,6 +82,7 @@ def main():
         ("Watch the browser demo (Playwright)", lambda: browser("e2e/show_demo.py")),
         ("Run the browser tests and open the report (Playwright)",
          lambda: browser("e2e/run_tests.py")),
+        ("Check the 4 AI limits and open the report (offline)", limits),
     ]
     while True:
         print("\nORDER HELP ASSISTANT")

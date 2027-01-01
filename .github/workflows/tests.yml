@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "30 3 * * 1"  # every Monday, 9:00 in India
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,6 +28,15 @@ jobs:
         run: python -m unittest
       - name: Run the 8-case demo (offline)
         run: python run.py --demo
+      - name: Check the 4 AI limits
+        run: python check_limits.py
+      - name: Save the AI limits report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: limits-output-${{ matrix.os }}
+          path: limits-output/
+          retention-days: 14
       - name: Check that the libraries install and load
         run: |
           pip install -r requirements.txt
@@ -47,4 +59,4 @@ jobs:
       - name: Check that run.bat opens and closes
         if: runner.os == 'Windows'
         shell: cmd
-        run: echo 9| run.bat
+        run: echo 10| run.bat
