@@ -6,6 +6,17 @@ All orders are made up. The project never sends an email.
 
 **Contents:** [Quick start](#1-quick-start) · [How it works](#2-how-it-works) · [Agent](#3-the-agent) · [Tools](#4-the-tools) · [Skills](#5-skills) · [MCP](#6-mcp) · [Models](#7-choosing-a-model) · [Safety](#8-safety) · [Folders](#9-folder-structure) · [Course ideas](#10-course-ideas-in-this-project) · [Demo](#11-five-minute-demo) · [Tests](#12-tests) · [Problems](#13-common-problems) · [Next steps](#14-not-included-yet)
 
+## Course badges
+
+Completed by Pratik Vitthal Pawade on Claude Academy. Click a badge to check it.
+
+| AI Fluency | Claude Platform 101 | Claude Code 101 |
+|:---:|:---:|:---:|
+| [![AI Fluency: Framework and foundations completion badge, presented to Pratik Vitthal Pawade](course/badges/ai-fluency.png)](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | [![Claude Platform 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-platform-101.png)](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | [![Claude Code 101 completion badge, presented to Pratik Vitthal Pawade](course/badges/claude-code-101.png)](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
+| 23 December 2026 · [Verify](https://academy.claude.com/verify/783817308d8d0ff0d874a80744459c97) | 23 December 2026 · [Verify](https://academy.claude.com/verify/5487fdc9f14f7a50185d677a1e9a9f81) | 1 January 2027 · [Verify](https://academy.claude.com/verify/523aef3edd6a83331374f52cd513f35f) |
+
+See [what each course added to this project](course/README.md#what-each-course-added-to-this-project).
+
 ## Course modules
 
 Every module of all three courses has its own page in [course/](course/README.md).
@@ -283,7 +294,8 @@ AI/
 │   ├── README.md           List of all courses
 │   ├── ai-fluency/         9 modules: delegation, description and more
 │   ├── claude-platform-101/    13 modules: agent loop, tools, MCP and more
-│   └── claude-code-101/    12 modules: planning, review, hooks and more
+│   ├── claude-code-101/    12 modules: planning, review, hooks and more
+│   └── badges/             Course completion badges
 │
 ├── doc/
 │   ├── how-it-works.md     The project in pictures
