@@ -10,4 +10,4 @@ title: "Bug: "
 
 **What happened?** Paste the error, but remove your API key first.
 
-**Your setup:** Windows, Mac or Linux? Python version? Practice mode or real Claude?
+**Your setup:** Windows, Mac or Linux? Python version? Terminal or web page? Offline agent or Claude?

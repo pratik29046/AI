@@ -15,7 +15,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -23,13 +23,21 @@ jobs:
           python-version: "3.12"
       - name: Run the tests
         run: python -m unittest
-      - name: Run the 8-case demo (practice mode, no API key)
+      - name: Run the 8-case demo (offline)
         run: python run.py --demo
       - name: Check that the libraries install and load
         run: |
           pip install -r requirements.txt
           python -c "import app, compare_models, mcp_server"
+      - name: Install Playwright and its browser
+        run: |
+          pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium
+      - name: Run the browser tests
+        run: python -m unittest discover e2e
+      - name: Check the browser demo
+        run: python e2e/show_demo.py --fast --hidden
       - name: Check that run.bat opens and closes
         if: runner.os == 'Windows'
         shell: cmd
-        run: echo 6| run.bat
+        run: echo 9| run.bat

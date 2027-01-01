@@ -51,6 +51,16 @@ python app.py
 
 Type `Where is order 1002?`. This needs no internet, no key and nothing to install.
 
+### Open the web page (offline)
+
+```
+python web.py
+```
+
+![The web page](doc/images/09-web-page.png)
+
+Playwright tests this page and can play a demo by itself. See [doc/playwright.md](doc/playwright.md).
+
 ### Train our agent (offline)
 
 ```
@@ -273,7 +283,9 @@ AI/
 ├── app.py                  The app: asks the question, shows the draft, y/n check
 ├── compare_models.py       Compares three Claude models
 ├── mcp_server.py           Shares the tools through MCP
-├── requirements.txt        Libraries to install
+├── web.py                  Opens the web page
+├── requirements.txt        Libraries for Claude and MCP (optional)
+├── requirements-dev.txt    Playwright, for the browser tests
 ├── README.md               This guide
 │
 ├── order_helper/           The main code
@@ -283,6 +295,8 @@ AI/
 │   ├── skills.py           Finds and loads the skills
 │   ├── data.py             Made-up orders
 │   ├── demo.py             The 8 demo cases and the output page
+│   ├── web.py              The web server
+│   ├── web_page.html       The web page
 │   └── offline/            Our own agent, no Claude needed
 │       ├── model.py            Our trained model
 │       ├── client.py           Rules and replies
@@ -301,12 +315,17 @@ AI/
 │   ├── how-it-works.md     The project in pictures
 │   ├── offline-agent.md    How our offline agent works
 │   ├── claude-code-guide.md    How we use Claude Code
+│   ├── playwright.md       The web page and the browser tests
 │   ├── demo-output.html    Saved output of the demo
 │   └── images/             Flow and output pictures
 │
+├── e2e/                    Playwright
+│   ├── test_web_page.py    11 browser tests
+│   └── show_demo.py        Plays a demo in the browser
+│
 └── tests/
     ├── __init__.py         Marks the folder as a Python package
-    ├── test_app.py         24 automatic tests
+    ├── test_app.py         28 automatic tests
     └── check_questions.csv    Extra questions to test the model
 ```
 
@@ -359,9 +378,9 @@ This is saved output from our offline agent. No internet and no Claude.
 python -m unittest
 ```
 
-The 24 tests check the tools, the skills, the Claude Code hooks, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
+The 28 tests check the tools, the skills, the Claude Code hooks, the web server, our model, the offline agent, the error handling and all 8 demo cases. They need no internet. They do not check the quality of Claude's replies.
 
-**On GitHub:** `.github/workflows/tests.yml` runs the tests and the demo on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
+**On GitHub:** `.github/workflows/tests.yml` runs the tests, the demo and the 11 browser tests on Linux and Windows each time `main` changes or someone opens a pull request. See the results in the [Actions tab](https://github.com/pratik29046/AI/actions). It needs no API key.
 
 ## 13. Common problems
 

@@ -2,7 +2,10 @@
 import json
 import subprocess
 import sys
+import tempfile
+import threading
 import unittest
+from http.client import HTTPConnection
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +15,7 @@ from order_helper.offline import model
 from order_helper.offline.client import OfflineClient, write_reply
 from order_helper.skills import SKILLS, load_skill
 from order_helper.tools import get_late_policy, get_order, run_tool
+from order_helper.web import make_server
 
 PROJECT = Path(__file__).resolve().parent.parent
 
@@ -136,6 +140,50 @@ class ClaudeCodeTests(unittest.TestCase):
             details = file.read_text(encoding="utf-8").split("---")[1]
             self.assertIn("name: ", details)
             self.assertIn("description: ", details)
+
+
+class WebServerTests(unittest.TestCase):
+    """The browser tests are in e2e/. These need no browser."""
+
+    def setUp(self):
+        self.server = make_server()
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def post(self, path, data, **headers):
+        connection = HTTPConnection("127.0.0.1", self.server.server_port, timeout=5)
+        connection.request("POST", path, json.dumps(data),
+                           {"Content-Type": "application/json", **headers})
+        answer = connection.getresponse()
+        result = answer.status, json.loads(answer.read())
+        connection.close()
+        return result
+
+    def test_only_this_computer_can_connect(self):
+        self.assertEqual(self.server.server_address[0], "127.0.0.1")
+        self.assertEqual(self.post("/ask", {"question": "hi"}, Host="evil.example")[0], 403)
+
+    def test_forms_from_other_websites_are_refused(self):
+        headers = {"Content-Type": "text/plain"}
+        self.assertEqual(self.post("/ask", {"question": "hi"}, **headers)[0], 403)
+
+    def test_page_cannot_change_the_draft_or_approve_twice(self):
+        ticket = self.post("/ask", {"question": "Where is order 1001?"})[1]["ticket"]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "approved.txt"
+            with patch("order_helper.agent.APPROVED_FILE", path):
+                data = {"ticket": ticket, "draft": "changed"}
+                self.assertEqual(self.post("/approve", data)[0], 200)
+                self.assertEqual(self.post("/approve", data)[0], 400)
+            saved = path.read_text(encoding="utf-8")
+        self.assertIn("1001", saved)
+        self.assertNotIn("changed", saved)
+
+    def test_bad_questions_give_a_clear_error(self):
+        for data in ({"question": "  "}, {"question": "x" * 1001}, {"question": 5}, {}, []):
+            with self.subTest(str(data)[:30]):
+                self.assertEqual(self.post("/ask", data)[0], 400)
 
 
 class ErrorTests(unittest.TestCase):
