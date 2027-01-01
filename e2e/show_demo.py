@@ -1,6 +1,7 @@
 """Watch Playwright use our page by itself: python e2e/show_demo.py
 
-Good for meetings. Add --fast --hidden to check it without a window.
+Good for meetings. It also saves a video in playwright-output/demo.webm.
+Add --fast --hidden to check it without a window.
 """
 import sys
 import tempfile
@@ -14,6 +15,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 from order_helper import agent  # noqa: E402
 from order_helper.web import make_server  # noqa: E402
 
+VIDEO = Path(__file__).resolve().parent.parent / "playwright-output" / "demo.webm"
 CASES = [
     ("A late order", "Where is order 1002? It should be here by now.", "Approve"),
     ("No order number", "Where is my order?", "Approve"),
@@ -30,7 +32,10 @@ def main():
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as playwright:
         agent.APPROVED_FILE = Path(folder) / "approved.txt"  # a demo saves nothing real
         browser = playwright.chromium.launch(headless="--hidden" in sys.argv)
-        page = browser.new_page(viewport={"width": 1000, "height": 850})
+        size = {"width": 1000, "height": 850}
+        context = browser.new_context(viewport=size, record_video_dir=folder,
+                                      record_video_size=size)
+        page = context.new_page()
         page.goto(f"http://127.0.0.1:{server.server_port}")
         for number, (title, question, choice) in enumerate(CASES, 1):
             print(f"{number}. {title}: {question}")
@@ -46,9 +51,11 @@ def main():
             page.locator("#choice").wait_for(state="hidden")
             page.wait_for_timeout(pause)
             print(f"   {choice}: {page.get_by_role('status').inner_text()}")
+        context.close()  # this finishes the video
+        page.video.save_as(VIDEO)
         browser.close()
     server.shutdown()
-    print("The browser demo is finished.")
+    print(f"The browser demo is finished.\nVideo saved: {VIDEO}")
 
 
 if __name__ == "__main__":

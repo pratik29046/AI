@@ -1,6 +1,6 @@
 """Playwright opens a real browser and uses our page like a person.
 
-Run: python -m unittest discover e2e
+Run: python e2e/run_tests.py (this also makes a report with pictures)
 """
 import os
 import tempfile
@@ -15,7 +15,7 @@ from order_helper.demo import BrokenOrders
 from order_helper.web import make_server
 
 PROJECT = Path(__file__).resolve().parent.parent
-PICTURES = os.environ.get("PICTURES")  # a folder for screenshots (optional)
+PICTURES = os.environ.get("TEST_PICTURES")  # set by run_tests.py
 
 
 class WebPageTests(unittest.TestCase):
@@ -58,9 +58,10 @@ class WebPageTests(unittest.TestCase):
         self.page.get_by_role("button", name="Ask the agent").click()
         expect(self.page.locator("#draft")).to_be_visible()
 
-    def picture(self, name):
+    def tearDown(self):
         if PICTURES:
-            self.page.screenshot(path=Path(PICTURES) / name, full_page=True)
+            self.page.screenshot(path=Path(PICTURES) / f"{self._testMethodName}.png",
+                                 full_page=True)
 
     def test_late_order_from_question_to_approval(self):
         self.ask("Where is order 1002?")
@@ -68,7 +69,6 @@ class WebPageTests(unittest.TestCase):
         expect(self.page.locator("#steps")).to_contain_text("get_late_policy(5)")
         expect(self.page.locator("#draft")).to_contain_text("free delivery")
         self.assertFalse(self.approved.exists())  # nothing is saved before approval
-        self.picture("09-web-page.png")
         self.page.get_by_role("button", name="Approve").click()
         expect(self.page.get_by_role("status")).to_contain_text("No email was sent")
         self.assertIn("Drafted with AI", self.approved.read_text(encoding="utf-8"))
@@ -100,7 +100,6 @@ class WebPageTests(unittest.TestCase):
             self.ask("Where is order 1001?")
         expect(self.page.locator("#steps .error")).to_contain_text("not available")
         expect(self.page.locator("#draft")).to_contain_text("Our team will look into it")
-        self.picture("10-web-page-error.png")
 
     def test_customer_text_is_never_run_as_code(self):
         self.ask("<img src=x onerror=alert(1)> where is order 1001?")

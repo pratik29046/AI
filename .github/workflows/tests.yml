@@ -34,9 +34,16 @@ jobs:
           pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
       - name: Run the browser tests
-        run: python -m unittest discover e2e
+        run: python e2e/run_tests.py --no-open
       - name: Check the browser demo
-        run: python e2e/show_demo.py --fast --hidden
+        run: python e2e/show_demo.py --hidden
+      - name: Save the Playwright report and video
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-output-${{ matrix.os }}
+          path: playwright-output/
+          retention-days: 14
       - name: Check that run.bat opens and closes
         if: runner.os == 'Windows'
         shell: cmd
