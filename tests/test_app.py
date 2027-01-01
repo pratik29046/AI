@@ -138,7 +138,7 @@ class ClaudeCodeTests(unittest.TestCase):
 
     def test_every_skill_and_agent_has_a_name_and_description(self):
         files = [*PROJECT.glob(".claude/skills/*/SKILL.md"), *PROJECT.glob(".claude/agents/*.md")]
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 8)
         for file in files:
             details = file.read_text(encoding="utf-8").split("---")[1]
             self.assertIn("name: ", details)
