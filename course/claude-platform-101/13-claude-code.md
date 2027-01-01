@@ -16,7 +16,7 @@ Claude Code can write the integration for you. You prepare the task and review t
 
 ## In our project
 
-`CLAUDE.md` gives Claude Code our rules. `.claude/agents/code-reviewer.md` is a helper that reviews changes.
+`CLAUDE.md` gives Claude Code our rules. `.claude/agents/code-reviewer.md` is a helper that reviews changes. Learn more in [Claude Code 101](../claude-code-101/README.md).
 
 ## Example
 

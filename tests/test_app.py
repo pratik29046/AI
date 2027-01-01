@@ -1,4 +1,7 @@
 """Run: python -m unittest"""
+import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +12,8 @@ from order_helper.offline import model
 from order_helper.offline.client import OfflineClient, write_reply
 from order_helper.skills import SKILLS, load_skill
 from order_helper.tools import get_late_policy, get_order, run_tool
+
+PROJECT = Path(__file__).resolve().parent.parent
 
 
 def ask(question):
@@ -85,6 +90,52 @@ class OfflineAgentTests(unittest.TestCase):
                 reply = write_reply(kind, order, get_late_policy(order["days_late"]))
                 self.assertIn(number, reply)
                 self.assertNotIn("{", reply)
+
+
+class ClaudeCodeTests(unittest.TestCase):
+    """The hooks and settings in .claude/"""
+
+    def guard(self, **tool_input):
+        hook = PROJECT / ".claude" / "hooks" / "guard.py"
+        return subprocess.run([sys.executable, str(hook)], text=True, capture_output=True,
+                              input=json.dumps({"tool_input": tool_input})).returncode
+
+    def test_guard_blocks_dangerous_actions(self):
+        fake_key = "sk-ant-" + "x" * 30
+        for tool_input in (
+            {"file_path": "app.py", "content": f"key = '{fake_key}'"},
+            {"file_path": "C:\\work\\AI\\.env", "content": "A=1"},
+            {"file_path": "order_helper/offline/model.json", "content": "{}"},
+            {"command": "rm -rf doc"},
+            {"command": "git push origin main --force"},
+            {"command": "git add my_examples.csv"},
+        ):
+            with self.subTest(tool_input):
+                self.assertEqual(self.guard(**tool_input), 2)
+
+    def test_guard_allows_normal_work(self):
+        for tool_input in (
+            {"file_path": "order_helper/tools.py", "content": "x = 1"},
+            {"command": "python -m unittest"},
+            {"command": "git push origin offline-agent"},
+        ):
+            with self.subTest(tool_input):
+                self.assertEqual(self.guard(**tool_input), 0)
+
+    def test_settings_point_to_real_hooks(self):
+        settings = json.loads((PROJECT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+        for groups in settings["hooks"].values():
+            for hook in groups[0]["hooks"]:
+                path = hook["args"][0].replace("${CLAUDE_PROJECT_DIR}", str(PROJECT))
+                self.assertTrue(Path(path).exists(), path)
+
+    def test_every_skill_and_agent_has_a_name_and_description(self):
+        files = [*PROJECT.glob(".claude/skills/*/SKILL.md"), *PROJECT.glob(".claude/agents/*.md")]
+        self.assertEqual(len(files), 6)
+        for file in files:
+            details = file.read_text(encoding="utf-8").split("---")[1]
+            self.assertIn("name: ", details)
+            self.assertIn("description: ", details)
 
 
 class ErrorTests(unittest.TestCase):
